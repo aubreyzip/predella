@@ -66,19 +66,19 @@ jest.mock('expo-document-picker', () => ({}));
 jest.mock('expo-sharing', () => ({}));
 
 const OWN_FILES = [
-  'file://db/memento.db',
-  'file://db/memento.db-wal',
-  'file://db/memento.db-shm',
-  'file://db/memento.db.quarantine-2026-11-08',
-  'file://db/memento.db-wal.quarantine-2026-11-08',
+  'file://db/predella.db',
+  'file://db/predella.db-wal',
+  'file://db/predella.db-shm',
+  'file://db/predella.db.quarantine-2026-11-08',
+  'file://db/predella.db-wal.quarantine-2026-11-08',
   'doc/media/a.enc',
   'doc/media/b.enc.tmp',
   'cache/ImagePicker/plain.jpg',
   'cache/ImageManipulator/plain.jpg',
-  'cache/backups/Memento-1.memento',
+  'cache/backups/Predella-1.predella',
   'cache/DocumentPicker/picked',
 ];
-const OTHER_FILES = ['file://db/memento-device-check.db', 'file://db/other.db', 'cache/other/x'];
+const OTHER_FILES = ['file://db/predella-device-check.db', 'file://db/other.db', 'cache/other/x'];
 
 const deleteAll = async () => {
   for (const remove of deviceData.deletions) await remove();
@@ -94,7 +94,7 @@ describe('data on the device (O-033)', () => {
 
   it('deletes databases, photos, temporary files, notifications, and both keys', async () => {
     [...OWN_FILES, ...OTHER_FILES].forEach((path) => mockFiles.add(path));
-    ['memento.database-key.v1', 'memento.media-key.v1'].forEach((name) => mockSecrets.add(name));
+    ['predella.database-key.v1', 'predella.media-key.v1'].forEach((name) => mockSecrets.add(name));
     await deleteAll();
     expect([...mockFiles]).toEqual(OTHER_FILES);
     expect(mockSecrets.size).toBe(0);
@@ -103,22 +103,22 @@ describe('data on the device (O-033)', () => {
 
   it('can run again when some or all of it is gone', async () => {
     await deleteAll();
-    mockFiles.add('file://db/memento.db-wal');
+    mockFiles.add('file://db/predella.db-wal');
     await deleteAll();
     expect(mockFiles.size).toBe(0);
   });
 
   it('keeps the database file while a connection is open', async () => {
-    mockFiles.add('file://db/memento.db');
+    mockFiles.add('file://db/predella.db');
     mockOpenConnection = true;
     await expect(deleteAll()).rejects.toThrow('database is open');
-    expect(mockFiles.has('file://db/memento.db')).toBe(true);
+    expect(mockFiles.has('file://db/predella.db')).toBe(true);
   });
 
   it('finds an older database that was kept aside', async () => {
-    mockFiles.add('file://db/memento.db');
+    mockFiles.add('file://db/predella.db');
     expect(await deviceData.hasQuarantinedDatabase()).toBe(false);
-    mockFiles.add('file://db/memento.db.quarantine-2026-11-08');
+    mockFiles.add('file://db/predella.db.quarantine-2026-11-08');
     expect(await deviceData.hasQuarantinedDatabase()).toBe(true);
   });
 

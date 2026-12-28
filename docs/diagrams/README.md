@@ -1,4 +1,4 @@
-# Memento Diagrams
+# Predella Diagrams
 
 The `.mmd` files are Mermaid source and can be previewed in GitHub, VS Code extensions, or Mermaid-compatible Markdown viewers.
 

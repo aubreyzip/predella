@@ -49,7 +49,7 @@ export const BACKUP_FORMAT_VERSION = 1;
 
 /**
  * The most a reader accepts, so that a damaged or crafted file cannot use up memory. Creating a
- * backup reads it back within the same limits, so Memento never hands out one it could not open.
+ * backup reads it back within the same limits, so Predella never hands out one it could not open.
  */
 export const BACKUP_LIMITS = {
   headerBytes: 4 * 1024,
@@ -69,7 +69,7 @@ export const BACKUP_SETTING_KEYS = [
 ] as const satisfies readonly SettingKey[];
 
 export const BACKUP_FILE = {
-  extension: 'memento',
+  extension: 'predella',
   mimeType: 'application/octet-stream',
 } as const;
 
@@ -78,14 +78,14 @@ export const BACKUP_SCOPES = ['full', 'collection'] as const;
 export type BackupScope = (typeof BACKUP_SCOPES)[number];
 
 /**
- * `Memento-2026-12-23-1430.memento`, or `Memento-collection-…` for one collection, in the
+ * `Predella-2026-12-23-1430.predella`, or `Predella-collection-…` for one collection, in the
  * phone's local time. Never the collection's name: file names are not encrypted.
  */
 export function backupFileName(now: Date, scope: BackupScope = 'full'): string {
   const two = (value: number) => String(value).padStart(2, '0');
   const day = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
   const time = `${two(now.getHours())}${two(now.getMinutes())}`;
-  return `Memento-${scope === 'collection' ? 'collection-' : ''}${day}-${time}.${BACKUP_FILE.extension}`;
+  return `Predella-${scope === 'collection' ? 'collection-' : ''}${day}-${time}.${BACKUP_FILE.extension}`;
 }
 
 /** Unicode NFC, so the same text typed on different keyboards is the same password. */

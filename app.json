@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Memento",
-    "slug": "Memento",
+    "name": "Predella",
+    "slug": "predella",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "memento",
+    "scheme": "predella",
     "userInterfaceStyle": "automatic",
     "android": {
-      "package": "com.aubreyzip.memento",
+      "package": "com.aubreyzip.predella",
       "adaptiveIcon": {
         "backgroundColor": "#000000",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

@@ -74,7 +74,7 @@ describe('export and import of one collection (FR-101, FR-106, O-029)', () => {
   it('exports only the collection and what it needs (T-023)', async () => {
     const result = await source.backup.createCollection(collectionId, SAMPLE_PASS);
     expect(result).toMatchObject({ collections: 1, entries: 1, photos: 2, skippedPhotos: 0 });
-    expect(result.fileName).toMatch(/^Memento-collection-[0-9-]+\.memento$/);
+    expect(result.fileName).toMatch(/^Predella-collection-[0-9-]+\.predella$/);
 
     const bytes = source.files.files.get(result.fileName)!;
     const backup = await openBackup(nodeBackupCrypto, memorySource(bytes), SAMPLE_PASS);

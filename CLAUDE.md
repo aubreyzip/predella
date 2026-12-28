@@ -1,4 +1,4 @@
-# Memento — Claude Code Project Guide
+# Predella — Claude Code Project Guide
 
 ## Start here
 
@@ -48,8 +48,8 @@ Whenever a product or architecture decision is made or changes:
 
 ## Product invariants
 
-- Product name: **Memento**. Working tagline: **Remember the little things.**
-- Memento is a general-purpose life organizer, not a relationship-only tracker.
+- Product name: **Predella**. Working tagline: **Remember the little things.**
+- Predella is a general-purpose life organizer, not a relationship-only tracker.
 - V1 supports people, spaces, projects, events, general, and user-defined collection types.
 - V1 supports built-in and user-defined categories. A category uses one of the supported entry templates; do not build an arbitrary form builder.
 - Entries normally belong to one collection and one category. Unsorted Quick Capture Inbox entries are the deliberate exception.
@@ -72,7 +72,7 @@ Whenever a product or architecture decision is made or changes:
 - Use `withTransactionAsync()` on the keyed, configured connection. `withExclusiveTransactionAsync()` opens a separate connection that does not inherit `PRAGMA key` or `PRAGMA foreign_keys`; do not use it unless that connection is keyed and configured first.
 - Table-rebuild migrations must follow the FK-safe procedure in `docs/DATABASE_DESIGN.md` §8; a naive rebuild cascade-deletes child rows.
 - Built-in collection types and categories use permanent IDs from the reserved built-in namespace (O-020; format O-038). User-created rows use random v4 UUIDs and must never use an ID in the reserved namespace.
-- The permanent application identifier is `com.aubreyzip.memento` (O-001). Spike and experimental builds must use a different identifier.
+- The permanent application identifier is `com.aubreyzip.predella` (O-081; it cannot change after the first Google Play upload). Spike and experimental builds must use a different identifier.
 - Keep business rules in feature/application services and domain types, not in presentation components.
 - Define changeable product rules (limits, option lists, the template field matrix, status sets, recurrence kinds, and similar) once, in a declarative table per area, and derive validation, screens, and tests from it; persist stable codes, not labels (O-056).
 - Use versioned database migrations. Never change an already-released migration in place; add a new migration.
@@ -90,11 +90,11 @@ Whenever a product or architecture decision is made or changes:
 - Never hardcode, commit, print, or expose database encryption keys or backup passphrases.
 - Do not use Expo Go as evidence that SQLCipher works; use a custom development/preview build.
 - SQLCipher does not encrypt attachment files. Photos are encrypted per file with AES-256-GCM and a separate media key in SecureStore (O-008, implemented in `src/features/photos`; SDD §9). Decrypt only into memory for display; never write plaintext media outside the temporary folders purged at startup. Delete entries and collections through the photo service so their files are removed too.
-- Never automatically delete, overwrite, or recreate an existing database file because its key is missing or wrong. Follow confirmed decision O-019: quarantine the file and its sidecars, then offer "Restore from a Memento backup" or "Start fresh" (SDD §8.1.1).
+- Never automatically delete, overwrite, or recreate an existing database file because its key is missing or wrong. Follow confirmed decision O-019: quarantine the file and its sidecars, then offer "Restore from a Predella backup" or "Start fresh" (SDD §8.1.1).
 - The encrypted database foundation (SQLCipher, fail-closed `cipher_version` check, key storage, O-019 recovery, O-018 exclusion) is built in Phase 1, not deferred to Phase 5 (O-036). Before any build stores real data, verify it on a physical Android device (G-003 gates in `docs/PHASE_0_REPORT.md` §7).
 - Key the database with a random 256-bit raw key stored in SecureStore with `AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY` (O-019).
 - Do not store data-encryption keys in SecureStore with `requireAuthentication: true`; such values become unreadable when the user's biometrics change.
-- Memento's private data is excluded from OS device backups and device-to-device transfer (confirmed O-018). On Android, `allowBackup="false"` alone is not enough: also ship `dataExtractionRules` that exclude every domain for cloud backup and device transfer (SDD §12.4). Exclusion is best effort, so the O-019 recovery path is still required.
+- Predella's private data is excluded from OS device backups and device-to-device transfer (confirmed O-018). On Android, `allowBackup="false"` alone is not enough: also ship `dataExtractionRules` that exclude every domain for cloud backup and device transfer (SDD §12.4). Exclusion is best effort, so the O-019 recovery path is still required.
 - Do not invent cryptography. Use vetted libraries and a reviewed, versioned backup encryption format.
 - Ask for confirmation before destructive restore, collection deletion, or full data deletion.
 - Do not add permissions, network calls, telemetry, crash-reporting services, or SDKs unless a documented requirement justifies them and the privacy disclosures are updated.

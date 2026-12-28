@@ -9,14 +9,14 @@ import type { BackupFiles } from '@/features/backup/ports';
 const FOLDER = 'backups';
 /** Where the document picker leaves its copy. */
 const PICKER_FOLDER = 'DocumentPicker';
-const PICKED_FILE = 'Picked.memento';
+const PICKED_FILE = 'Picked.predella';
 const COPY_CHUNK_BYTES = 1024 * 1024;
 
 const folder = () => new Directory(Paths.cache, FOLDER);
 
 /** Accepts only generated names, so no other file can be reached. */
 function backupFile(name: string): File {
-  if (!/^[0-9A-Za-z-]+\.memento$/.test(name)) throw new Error('Not a backup file name');
+  if (!/^[0-9A-Za-z-]+\.predella$/.test(name)) throw new Error('Not a backup file name');
   return new File(folder(), name);
 }
 
@@ -99,7 +99,7 @@ export const expoBackupFiles: BackupFiles = {
   },
 
   async pick() {
-    // Any type: Android does not know the `.memento` extension, so a filter would hide backups.
+    // Any type: Android does not know the `.predella` extension, so a filter would hide backups.
     const result = await getDocumentAsync({ type: '*/*', copyToCacheDirectory: true });
     if (result.canceled) return null;
     const [asset] = result.assets;

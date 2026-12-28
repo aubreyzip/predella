@@ -32,7 +32,7 @@ const request = (n: number, fireAt: Date, body: string): NotificationRequest => 
   reminderId: `${CHECK_REMINDER_PREFIX}${n}`,
   entryId: `${CHECK_REMINDER_PREFIX}entry`,
   fireAt: fireAt.toISOString(),
-  title: 'Memento device check',
+  title: 'Predella device check',
   body,
 });
 

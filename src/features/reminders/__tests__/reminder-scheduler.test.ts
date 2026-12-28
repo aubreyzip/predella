@@ -81,7 +81,7 @@ describe('notificationContent (O-030, O-070)', () => {
 
   it('shows no entry content when hidden', () => {
     expect(notificationContent('Ada', DAY_BEFORE, 'hidden', en)).toEqual({
-      title: 'Memento reminder',
+      title: 'Predella reminder',
       body: null,
     });
   });
@@ -301,7 +301,7 @@ describe('ReminderScheduler (FR-081 to FR-084, SDD §11)', () => {
     await services.reminders.create(birthday, DAY_BEFORE);
     scheduler.setText({ preference: 'hidden', t: en });
     await scheduler.sync();
-    expect(os.summary()[0].slice(2)).toEqual(['Memento reminder', null]);
+    expect(os.summary()[0].slice(2)).toEqual(['Predella reminder', null]);
   });
 
   it('cancels notifications of disabled, deleted, and archived reminders (O-025, FR-084)', async () => {

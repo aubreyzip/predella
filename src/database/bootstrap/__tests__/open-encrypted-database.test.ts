@@ -72,7 +72,7 @@ describe('openEncryptedDatabase (O-019, SDD §8.1.1)', () => {
     expect(result).toEqual({
       status: 'recovery',
       reason: 'key-missing',
-      quarantined: ['memento.db.quarantine-2026-11-08T12-00-00-000Z'],
+      quarantined: ['predella.db.quarantine-2026-11-08T12-00-00-000Z'],
     });
     expect(storage.quarantined[0].file).toBe(originalFile);
     expect(storage.quarantined[0].file.hasData).toBe(true);

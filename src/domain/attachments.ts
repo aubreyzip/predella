@@ -35,7 +35,7 @@ export const PHOTO_INTAKE = {
 } as const;
 
 /** The current encrypted file format (see `media-cipher.ts`). */
-export const MEDIA_ENCRYPTION = 'AES-256-GCM/MMD1';
+export const MEDIA_ENCRYPTION = 'AES-256-GCM/PDM1';
 
 export const MEDIA_DIRECTORY = 'media';
 

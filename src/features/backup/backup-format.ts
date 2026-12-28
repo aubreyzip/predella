@@ -21,9 +21,9 @@ import { deriveBackupKey } from './backup-key';
 import type { BackupCrypto, BackupSink, BackupSource } from './ports';
 
 /**
- * The `.memento` container, format version 1 (O-007, SDD §10):
+ * The `.predella` container, format version 1 (O-007, SDD §10):
  *
- *   "MMBK" | header length (uint32) | header (JSON)
+ *   "PDBK" | header length (uint32) | header (JSON)
  *   member 1 | member 2 | …
  *   manifest | manifest length (uint32)
  *
@@ -36,7 +36,7 @@ import type { BackupCrypto, BackupSink, BackupSource } from './ports';
  *
  * The key belongs to this one file (random salt), so blobs of two backups cannot be mixed.
  */
-const MAGIC = ascii('MMBK');
+const MAGIC = ascii('PDBK');
 const LENGTH_BYTES = 4;
 const MANIFEST_PATH = 'manifest.json';
 /** Generated names only: no `..`, no absolute paths, nothing to traverse. */
@@ -58,9 +58,9 @@ export type BackupMember = { path: string; offset: number; length: number; sha25
 export type BackupManifest = BackupInfo & { formatVersion: number; members: BackupMember[] };
 
 export type BackupProblem =
-  /** Not a Memento backup, or cut off before its header ends. */
+  /** Not a Predella backup, or cut off before its header ends. */
   | 'not-a-backup'
-  /** Made by a newer Memento, or with settings this one refuses (FR-108). */
+  /** Made by a newer Predella, or with settings this one refuses (FR-108). */
   | 'unsupported'
   /** The manifest does not open. A wrong password and a changed file look the same. */
   | 'wrong-passphrase-or-damaged'
@@ -78,7 +78,7 @@ export class BackupFormatError extends Error {
   }
 }
 
-const aad = (path: string) => ascii(`memento-backup-v${BACKUP_FORMAT_VERSION}|${path}`);
+const aad = (path: string) => ascii(`predella-backup-v${BACKUP_FORMAT_VERSION}|${path}`);
 
 function uint32(value: number): Uint8Array {
   const bytes = new Uint8Array(LENGTH_BYTES);

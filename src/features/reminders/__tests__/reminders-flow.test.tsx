@@ -195,7 +195,7 @@ describe('reminder screens (FR-080 to FR-084, O-068 to O-071)', () => {
     await addReminder();
 
     expect(
-      await screen.findByText("Notifications are off for Memento, so reminders can't alert you."),
+      await screen.findByText("Notifications are off for Predella, so reminders can't alert you."),
     ).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Open settings' })).toBeOnTheScreen();
     expect(mockNotifications.held.size).toBe(0);
@@ -209,7 +209,7 @@ describe('reminder screens (FR-080 to FR-084, O-068 to O-071)', () => {
     await addReminder();
 
     const late =
-      'Reminders may arrive a few minutes late, because Memento may not set exact alarms.';
+      'Reminders may arrive a few minutes late, because Predella may not set exact alarms.';
     expect(await screen.findByText(late)).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Allow exact timing' }));
 
@@ -244,7 +244,7 @@ describe('reminder screens (FR-080 to FR-084, O-068 to O-071)', () => {
 
     await waitFor(() =>
       expect(mockNotifications.summary()).toEqual([
-        [expect.any(String), expect.any(String), 'Memento reminder', null],
+        [expect.any(String), expect.any(String), 'Predella reminder', null],
       ]),
     );
   });

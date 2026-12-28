@@ -2,7 +2,7 @@ import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 
 import type { ClosableSqlDatabase, SqlValue } from './sql-database';
 
-export const DATABASE_NAME = 'memento.db';
+export const DATABASE_NAME = 'predella.db';
 
 /** SQLite's name for a database that is never written to storage (staging of a restore). */
 export const IN_MEMORY_DATABASE = ':memory:';

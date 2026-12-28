@@ -67,7 +67,7 @@ export function HomeScreen() {
       <FadeIn>
         <View style={styles.masthead}>
           <Text accessibilityRole="header" style={[typography.display, { color: c.textPrimary }]}>
-            Memento
+            Predella
           </Text>
           <Text style={[styles.tagline, { color: c.textSecondary }]}>{t('app.tagline')}</Text>
         </View>

@@ -63,7 +63,7 @@ describe('photos (FR-049, FR-050, O-008, O-031)', () => {
       mimeType: 'image/jpeg',
       width: 2048,
       height: 1536,
-      encryption: 'AES-256-GCM/MMD1',
+      encryption: 'AES-256-GCM/PDM1',
       sortOrder: 1,
       contentHash: expect.stringMatching(/^[0-9a-f]{64}$/),
     });

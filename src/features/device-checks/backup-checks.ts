@@ -40,26 +40,27 @@ export const BACKUP_KEY_VECTOR = {
 
 /**
  * A complete format version 1 backup made with Node (OpenSSL), base64. It must stay readable by
- * every later Memento: never regenerate it. Its password is `BACKUP_KEY_VECTOR.passphrase`.
+ * every later Predella: never regenerate it. (It was made again once, before any release, when
+ * the app was renamed: O-081.) Its password is `BACKUP_KEY_VECTOR.passphrase`.
  */
 export const BACKUP_FILE_VECTOR = {
   file:
-    'TU1CSwAAAIh7ImZvcm1hdFZlcnNpb24iOjEsImtkZiI6eyJhbGdvcml0aG0iOiJhcmdvbjJpZCIsIm1lbW9yeUtp' +
-    'QiI6MTAyNCwicGFzc2VzIjoxLCJwYXJhbGxlbGlzbSI6MX0sInNhbHQiOiI1NTYwODI2YTg5NjU1ZTllMTRmMjY0' +
-    'Y2NjMWU0NDFhYyJ9dzndGlezpmuAyrSYeco6ZSUGjNcQ39kI7cEtdg1v8YrBiJgeG45LfPdwm0X6Avlyg4rWkIdz' +
-    '9ItT4nZYXhN60GhoebAkJ8MdOdJMYZnbhWtNF7ECMMFZAKmoyycSrDRVUprldI0XpdaZTH/Zw62n/vgeHNZuWpIx' +
-    'xJxIVRcEkmW3okX6h8HooEpj+00qx9/4pRYkxNE16A3yEVy9bmeRiNC526AtqZEFo59YO4qWaGBq8HcVf0L/yGh1' +
-    'zmdE4GeCCbC6tWdCiJbZ8qwcUSnMBE6wMPxFCAznB2Tfp6J88wtab/kLQKHvLrT/EWDP8DbJY7slXHxn5lOlhDHp' +
-    '6SlaeA7FOdvX60s2M53J9UeOs0p66MZSnHbXD5Jcjx6yPVgI9Vo8Xame2ooCJN5t/KD1zAHmpqXxs8cGISrVj1Lz' +
-    'iKw6iSQFPu0M4WZxYtc5JGQP7zr+8oOZ1QDHNanolgwiu0PK/yQwRzdNE47u6hjfDjt2cPmGbVLxIK0Zh9DPRqUp' +
-    'rcaitoGOTfYL1agcPBoI1Cm1pRTQ0t/TQEu8hTx/M9wsL9RXLPGmKX8r14guFXx1Qu9bgG/vDrxXEkA+LXE4mZuq' +
-    'aOVSr8/sAOAGaunVC+fi4zetvBmnyISzvWGMpYIO5wLWGK6Matqj2jwlgpx0wpEC51Kywh1TtHgkPL4ojJ8S9d4Q' +
-    'jrnrVxKyB1vzhiQOw8w7D4doJga4ZMVxuqQrd/LFOfPnVaibrPtQ2y3C3jVGSQL9TuVwLOwAAAHT',
+    'UERCSwAAAIh7ImZvcm1hdFZlcnNpb24iOjEsImtkZiI6eyJhbGdvcml0aG0iOiJhcmdvbjJpZCIsIm1lbW9yeUtp' +
+    'QiI6MTAyNCwicGFzc2VzIjoxLCJwYXJhbGxlbGlzbSI6MX0sInNhbHQiOiJkZmIwMWZhNWViNjBmZWJlZjM2OTdh' +
+    'NDc0M2NlNWE0NiJ9/cpIXIdhdlRBM8S7zkmi7ZHUvX7oYfey6d04/ln7/jW8ziGkADpwaGIJjNmSfXlIETqq6T7z' +
+    'L0pU6u7tw4Yc2TMiuEZi+X4v05UL4kDBZ0HaDs5ccHSYeEpCcUZmqS1BPWNAuy3letJ1rgsFNb3MVTkgubUr5qYk' +
+    'zgvrrOAb8Y6e/TtU2xeTwepQuE41vL8TCT6Bi3ZLnL9i7WUbF+rkMKZJiCQtrl/1MuwiSqcfF0LCMRMj6nld0jWf' +
+    'YNZDhq+UzF0Y94m/KjmQv49NZYJsgzbAtZG3mgBCG3aOJa1Dwc8+ymw8jZS9LHOZ6yvqQzQxaH/d7ryt7Ud1ZhDh' +
+    'tv6MqAIDqIVOTyrX7avxm1Q95eu/Wg0mImYGJ2D7UJE2dBKmEtq1a6rdwQxiZvfCK1Dyfu+0xMkY2uU/0S+7ihp9' +
+    'jNAnbnTXpJHtjUprHlSUVsPGM/n379gBzYeNGPTsQCsTSTJQkWuPkUkncNjio/h5zMmwLf15kk94AJsOEGN24TcV' +
+    'ckhOh+5kho4+VeObG/zbYoUsUAnV3j5L8H4RZlsoXlPdgJewzhtbhSxhqlRSgR7vJCDEuIkYPqH7pnpBR33spLba' +
+    'HHKxUbZVS3WNhChbshBTzYVwY2A36ouTa01cf0avbBy5R+Ymj46x0Dy6TbtR7BGZnSkZWakVxzGpCjay6MtXCyBC' +
+    'aB6vjAt7jXzgxH3HvBWR2+rWm8pk0E6rgtM/t6RmYOjFtg+8896LZmbgjoqzHtRPFMzCrpAAAAHT',
   photo: { path: 'media/00000000-0000-4000-8000-0000000000b1.bin', content: 'synthetic photo' },
   entries: { path: 'records/entries.json', content: [{ title: 'Şule için lamba' }] },
 };
 
-const CHECK_BACKUP_NAME = 'device-check.memento';
+const CHECK_BACKUP_NAME = 'device-check.predella';
 /** Larger than a stored photo, so the file is written and read in more than one step. */
 const CHECK_MEMBER_BYTES = 3 * 1024 * 1024;
 

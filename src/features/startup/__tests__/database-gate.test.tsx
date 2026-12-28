@@ -32,7 +32,7 @@ describe('DatabaseGate', () => {
   it('shows the recovery screen; Start fresh asks for confirmation before re-running startup', async () => {
     const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
     const { start } = await renderGate(
-      { status: 'recovery', reason: 'key-missing', quarantined: ['memento.db.quarantine-x'] },
+      { status: 'recovery', reason: 'key-missing', quarantined: ['predella.db.quarantine-x'] },
       ready,
     );
 
@@ -71,7 +71,7 @@ describe('DatabaseGate', () => {
   it.each([
     ['cipher-unavailable', /cannot encrypt your data/],
     ['key-store-unavailable', /Unlock your device/],
-    ['newer-than-app', /newer version of Memento/],
+    ['newer-than-app', /newer version of Predella/],
   ] as const)('shows the %s error and retries on request', async (reason, message) => {
     const { start } = await renderGate({ status: 'error', reason }, ready);
 

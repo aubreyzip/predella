@@ -1,5 +1,5 @@
 /**
- * Memento design tokens.
+ * Predella design tokens.
  *
  * Components must use the semantic tokens (`colors.light` / `colors.dark`), never raw hex values.
  * Source: PRD §10.2 (confirmed palette, decision D-004) and SDD §7.2 (semantic token names).

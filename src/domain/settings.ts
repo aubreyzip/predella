@@ -26,7 +26,7 @@ export type CurrencyPreference = string;
 
 /**
  * What a reminder notification shows (O-030, O-070): the entry's title and when, or only
- * "Memento reminder". Default `shown` until app lock exists (Phase 5).
+ * "Predella reminder". Default `shown` until app lock exists (Phase 5).
  */
 export const REMINDER_CONTENT_PREFERENCES = ['shown', 'hidden'] as const;
 export type ReminderContentPreference = (typeof REMINDER_CONTENT_PREFERENCES)[number];

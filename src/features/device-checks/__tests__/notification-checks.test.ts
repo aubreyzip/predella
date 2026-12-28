@@ -119,7 +119,7 @@ describe('G9 notification checks', () => {
       reminderId: 'device-check-leftover',
       entryId: 'device-check-entry',
       fireAt,
-      title: 'Memento device check',
+      title: 'Predella device check',
       body: null,
     });
 

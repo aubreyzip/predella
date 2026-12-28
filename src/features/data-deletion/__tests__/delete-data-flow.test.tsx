@@ -58,7 +58,7 @@ jest.mock('../../../services/notifications/expo-notification-port', () => ({
   createExpoNotificationPort: () => mockNotifications,
 }));
 
-const START = 'Start using Memento';
+const START = 'Start using Predella';
 const press = async (name: string) => fireEvent.press(await screen.findByRole('button', { name }));
 const setting = (key: string) =>
   mockStorage.file!.db.get('SELECT value FROM app_settings WHERE key = ?', [key]);
@@ -98,7 +98,7 @@ describe('introduction and "Delete all data" (FR-001, FR-107, O-033)', () => {
     expect(screen.queryByLabelText('Home')).toBeNull();
 
     await fireEvent.press(screen.getByText('Türkçe'));
-    await press("Memento'yu kullanmaya başla");
+    await press("Predella'yı kullanmaya başla");
     expect(await screen.findByLabelText('Ana Sayfa')).toBeOnTheScreen();
     await waitFor(async () => expect(await setting('introduction')).toEqual({ value: 'seen' }));
   });

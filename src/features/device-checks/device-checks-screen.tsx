@@ -12,7 +12,7 @@ import {
 } from './run-device-checks';
 
 /** Prefix for log lines, so results can be collected with `adb logcat` (synthetic data only). */
-export const LOG_PREFIX = 'MEMENTO_DEVICE_CHECK';
+export const LOG_PREFIX = 'PREDELLA_DEVICE_CHECK';
 
 /**
  * Developer-only screen for the on-device checks (O-017). Rendered instead of the app only in

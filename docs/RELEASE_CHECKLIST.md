@@ -1,4 +1,4 @@
-# Release Checklist — Memento
+# Release Checklist — Predella
 
 **Version:** 0.1  
 **Date:** 8 November 2026  
@@ -14,8 +14,8 @@
 - [ ] Accessibility review is complete.
 - [ ] Onboarding accurately explains local-first behavior and backup responsibility.
 - [ ] App name, public store title, icon, and logo are finalized.
-- [ ] Store name and trademark availability have been checked.
-- [x] Android application ID and iOS bundle identifier are selected: `com.aubreyzip.memento` (O-001, 8 Nov 2026).
+- [ ] Store name and trademark availability have been checked. (App stores: no app named Predella found, 25 Dec 2026. Trademarks for "Predella" not checked yet, O-080.)
+- [x] Android application ID and iOS bundle identifier are selected: `com.aubreyzip.predella` (O-081, 25 Dec 2026; it replaces the ID chosen on 8 Nov 2026).
 - [ ] The identifier is registered in the Apple Developer account and claimed by the first Google Play upload; release builds use it and no spike build does.
 - [ ] Versioning and release notes are prepared.
 
@@ -36,9 +36,9 @@
 - [ ] Collection export/import behaves as documented.
 - [ ] Permanent deletion removes local database data and associated files/notifications.
 - [ ] Logs and diagnostics do not contain user content or secrets.
-- [ ] OS backup and device-transfer exclusion is present in the release binaries and verified on both platforms (O-018, SDD §12.4): Android merged manifest (`allowBackup=false`, Memento rules), iOS data directory reports `isExcludedFromBackup`.
+- [ ] OS backup and device-transfer exclusion is present in the release binaries and verified on both platforms (O-018, SDD §12.4): Android merged manifest (`allowBackup=false`, Predella rules), iOS data directory reports `isExcludedFromBackup`.
 - [ ] Release merged manifest contains only justified permissions (`INTERNET` per O-049; `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, and `SCHEDULE_EXACT_ALARM` per O-069; no `USE_EXACT_ALARM` or `VIBRATE`; no `USE_BIOMETRIC`/`USE_FINGERPRINT` per O-052; none of the 19 in O-072) and the iOS Info.plist has no unused usage descriptions.
-- [ ] Expo Notifications bundles Firebase Cloud Messaging and a badge library (O-069, added 14 Dec 2026). Memento uses neither: no Firebase configuration is shipped, and `com.google.android.c2dm.permission.RECEIVE` is blocked. Check the merged release manifest for any other permission, service, or provider they add (for example `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, launcher badge permissions, `FirebaseInitProvider`), and block or justify each one.
+- [ ] Expo Notifications bundles Firebase Cloud Messaging and a badge library (O-069, added 14 Dec 2026). Predella uses neither: no Firebase configuration is shipped, and `com.google.android.c2dm.permission.RECEIVE` is blocked. Check the merged release manifest for any other permission, service, or provider they add (for example `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, launcher badge permissions, `FirebaseInitProvider`), and block or justify each one.
 - [ ] Unreadable-database recovery (quarantine and recovery screen) is verified for the missing-key and wrong-key states (O-019).
 
 ## 3. Functional and platform QA
@@ -63,7 +63,7 @@
 
 - [ ] Public privacy policy URL is available and linked from the app/store listing.
 - [ ] Privacy policy describes actual local storage, encryption, attachments, backups, notifications, and any device/OS behavior accurately.
-- [ ] Privacy policy and Data safety explain reminder notifications (O-030, O-069, O-070): the OS shows and stores the notification text (the entry title and "Today", "Tomorrow", or "In N days") outside Memento's encrypted database, including on the lock screen; "Hide reminder content" replaces it with "Memento reminder"; notifications are scheduled on the device, with no push service; and why the app asks for notification and exact-alarm access.
+- [ ] Privacy policy and Data safety explain reminder notifications (O-030, O-069, O-070): the OS shows and stores the notification text (the entry title and "Today", "Tomorrow", or "In N days") outside Predella's encrypted database, including on the lock screen; "Hide reminder content" replaces it with "Predella reminder"; notifications are scheduled on the device, with no push service; and why the app asks for notification and exact-alarm access.
 - [ ] Google Play Data safety form reflects the actual released binary and SDKs.
 - [ ] Apple App Privacy details reflect the actual released binary and SDKs.
 - [ ] Any third-party SDKs/dependencies have been checked for data collection and privacy impact.

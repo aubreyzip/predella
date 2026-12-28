@@ -1,4 +1,4 @@
-# Software Requirements Specification — Memento
+# Software Requirements Specification — Predella
 
 **Version:** 0.1  
 **Date:** 8 November 2026  
@@ -6,7 +6,7 @@
 
 ## 1. Purpose
 
-This document defines the functional, non-functional, security, and platform requirements for Memento V1. Requirements use stable identifiers so implementation, tests, and future changes can refer to them.
+This document defines the functional, non-functional, security, and platform requirements for Predella V1. Requirements use stable identifiers so implementation, tests, and future changes can refer to them.
 
 ### Requirement language
 
@@ -16,7 +16,7 @@ This document defines the functional, non-functional, security, and platform req
 
 ## 2. System context
 
-Memento is a single-user native mobile application for Android and iOS. All user content is stored on the device. The application does not depend on a hosted backend or internet connectivity for its core functionality.
+Predella is a single-user native mobile application for Android and iOS. All user content is stored on the device. The application does not depend on a hosted backend or internet connectivity for its core functionality.
 
 External platform capabilities are limited to user-initiated file selection/sharing, local notifications, biometric/device authentication, and native photo selection. These integrations do not imply remote storage.
 
@@ -24,7 +24,7 @@ External platform capabilities are limited to user-initiated file selection/shar
 
 | Actor/system | Description |
 |---|---|
-| App User | The person who owns and operates a local Memento installation. |
+| App User | The person who owns and operates a local Predella installation. |
 | Operating System | Provides app lifecycle, private storage, local notification scheduling, biometrics, and file/share interactions. |
 | Photo Picker | Native user-mediated mechanism for choosing images. |
 | File Provider / Share Sheet | OS-mediated transfer of backup files. |
@@ -37,7 +37,7 @@ There is no remote account actor, administrator role, or second collaborator in 
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-001 | The app MUST show a concise first-run introduction explaining Memento's purpose and local-first storage model. | Must |
+| FR-001 | The app MUST show a concise first-run introduction explaining Predella's purpose and local-first storage model. | Must |
 | FR-002 | The app MUST support English and Turkish UI strings. | Must |
 | FR-003 | Settings MUST offer the language options System, English, and Türkçe, with System as the default. System MUST follow the device language (O-034). | Must |
 | FR-004 | The app MUST support System, Light, and Dark appearance settings. | Must |
@@ -159,7 +159,7 @@ The app MUST validate status values against the selected category template. Stat
 | FR-104 | The user MUST be able to import a backup and review a summary before committing it. | Must |
 | FR-105 | Full restore MUST warn that existing local data will be replaced and require explicit confirmation. | Must |
 | FR-106 | Collection import MUST avoid silent ID collisions and explain whether a duplicate collection is being created or an existing one is replaced. | Must |
-| FR-107 | The user MUST be able to permanently delete all local Memento data. | Must |
+| FR-107 | The user MUST be able to permanently delete all local Predella data. | Must |
 | FR-108 | Export/restore MUST verify archive integrity and detect unsupported backup versions before modifying live data. | Must |
 
 ## 5. Non-functional requirements
@@ -202,8 +202,8 @@ The app MUST validate status values against the selected category template. Stat
 | NFR-034 | Logs MUST NOT include personal entry content, encryption keys, passphrases, or sensitive local file paths. |
 | NFR-035 | The app MUST request only permissions needed for a user-initiated feature. |
 | NFR-036 | V1 MUST NOT include advertising SDKs or third-party analytics. |
-| NFR-037 | Memento's private app data (database, attachments, keys, settings, staging files) MUST be excluded from automatic OS device backups and device-to-device transfers on Android and iOS. Memento's manual backup is the supported backup mechanism (O-018). |
-| NFR-038 | If a database file exists but its key is missing or does not open it, the app MUST NOT delete, overwrite, or recreate it automatically. It MUST quarantine the file and offer restore from a Memento backup or a confirmed fresh start (O-019). |
+| NFR-037 | Predella's private app data (database, attachments, keys, settings, staging files) MUST be excluded from automatic OS device backups and device-to-device transfers on Android and iOS. Predella's manual backup is the supported backup mechanism (O-018). |
+| NFR-038 | If a database file exists but its key is missing or does not open it, the app MUST NOT delete, overwrite, or recreate it automatically. It MUST quarantine the file and offer restore from a Predella backup or a confirmed fresh start (O-019). |
 
 ### 5.5 Usability and accessibility
 

@@ -1,4 +1,4 @@
-# Database Design — Memento
+# Database Design — Predella
 
 **Version:** 0.1  
 **Date:** 8 November 2026  

@@ -16,9 +16,9 @@ import { createSecureStoreKeyStore } from '@/services/security/secure-store-key-
 
 import type { DeviceCheckEnv } from './run-device-checks';
 
-/** Check-only names. Never the app's `memento.db` or `memento.database-key.v1` (O-017). */
-export const CHECK_DATABASE_NAME = 'memento-device-check.db';
-export const CHECK_KEY_NAME = 'memento.device-check-key.v1';
+/** Check-only names. Never the app's `predella.db` or `predella.database-key.v1` (O-017). */
+export const CHECK_DATABASE_NAME = 'predella-device-check.db';
+export const CHECK_KEY_NAME = 'predella.device-check-key.v1';
 
 /**
  * Device wiring for the on-device checks: expo-sqlite (SQLCipher), SecureStore, files, AES-GCM,
@@ -43,7 +43,7 @@ export function createDeviceCheckEnv(): DeviceCheckEnv {
       const dir = new Directory(databaseDirectoryUri());
       if (!dir.exists) return;
       for (const item of dir.list()) {
-        // Only files this suite created; the prefix cannot match `memento.db`.
+        // Only files this suite created; the prefix cannot match `predella.db`.
         if (item instanceof File && item.name.startsWith(CHECK_DATABASE_NAME)) item.delete();
       }
     },

@@ -21,7 +21,7 @@ export type Argon2id = (input: Argon2idInput) => Promise<Uint8Array>;
 /** SHA-256 of `bytes`. */
 export type Sha256 = (bytes: Uint8Array) => Promise<Uint8Array>;
 
-/** The vetted primitives a backup is built from (O-007). Nothing here is implemented by Memento. */
+/** The vetted primitives a backup is built from (O-007). Nothing here is implemented by Predella. */
 export type BackupCrypto = {
   argon2id: Argon2id;
   aes: AesGcm;

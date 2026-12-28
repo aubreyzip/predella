@@ -58,7 +58,7 @@ describe('redesigned Home, Inbox, collection, and Search screens', () => {
   it('Home starts with an empty Inbox and a way to create the first collection', async () => {
     await renderApp();
 
-    expect(screen.getByRole('header', { name: 'Memento' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Predella' })).toBeOnTheScreen();
     expect(screen.getByText('Nothing is waiting to be sorted.')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Quick notes (0)' })).toBeOnTheScreen();
 

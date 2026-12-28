@@ -5,7 +5,7 @@ import type { MediaVariant } from '@/domain/attachments';
  * (`expo-crypto` on device, `node:crypto` in tests) behind `AesGcm`; nothing here implements
  * cryptography, it only lays out the file:
  *
- *   "MMD1" (4 bytes) | IV (12 random bytes) | ciphertext | GCM tag (16 bytes)
+ *   "PDM1" (4 bytes) | IV (12 random bytes) | ciphertext | GCM tag (16 bytes)
  *
  * The additional authenticated data binds each file to its attachment ID and variant, so a file
  * moved to another attachment, or a thumbnail swapped for a photo, fails to decrypt.
@@ -34,13 +34,13 @@ export interface MediaCipher {
   open(file: Uint8Array, aad: Uint8Array): Promise<Uint8Array>;
 }
 
-export const MEDIA_FILE_MAGIC = ascii('MMD1');
+export const MEDIA_FILE_MAGIC = ascii('PDM1');
 export const IV_LENGTH = 12;
 export const TAG_LENGTH = 16;
 
 export class MediaFormatError extends Error {
   constructor() {
-    super('Not a Memento media file');
+    super('Not a Predella media file');
     this.name = 'MediaFormatError';
   }
 }
@@ -61,7 +61,7 @@ export function concatBytes(...parts: Uint8Array[]): Uint8Array {
 
 /** AAD for one file: format, attachment ID, and variant (IDs are ASCII UUIDs). */
 export const mediaAad = (attachmentId: string, variant: MediaVariant) =>
-  ascii(`memento-media-v1|${attachmentId}|${variant}`);
+  ascii(`predella-media-v1|${attachmentId}|${variant}`);
 
 export function createMediaCipher(aes: AesGcm, key: () => Promise<Uint8Array>): MediaCipher {
   return {

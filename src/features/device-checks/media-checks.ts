@@ -15,11 +15,11 @@ import {
 export const G8_VECTOR = {
   key: Uint8Array.from({ length: 32 }, (_, i) => i),
   iv: Uint8Array.from({ length: 12 }, (_, i) => 0xa0 + i),
-  plaintext: ascii('Memento G8 known-answer vector'),
+  plaintext: ascii('Predella G8 known-answer vector'),
   aad: mediaAad('00000000-0000-4000-8000-000000000000', 'original'),
   /** Ciphertext followed by the 16-byte tag, hex. */
   expected:
-    'ab7d11482bbf6d9f255da7b86915b7b05dcd3763e5d2304cea6b45f210d94b80dcba78adf7bce9c432f04aa3179f',
+    'b66a194920a76ede4222bff36c14afa91e81387ee1c0271ebc7843e50bc407d4fb2514b01367a6e4f1b988c69b5bc5',
 };
 
 export const G8_ROUND_TRIP_BYTES = 5 * 1024 * 1024;

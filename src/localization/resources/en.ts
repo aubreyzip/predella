@@ -1,6 +1,6 @@
 /**
  * English UI strings: the source of truth for translation keys and the fallback language (O-034).
- * "Memento" is the product name and is not translated.
+ * "Predella" is the product name and is not translated.
  */
 export const en = {
   app: {
@@ -339,14 +339,14 @@ export const en = {
     passed: 'Its time has passed',
     toggle: 'Reminder {{timing}}',
     paused: "Reminders don't alert while this entry is archived.",
-    notificationsOff: "Notifications are off for Memento, so reminders can't alert you.",
+    notificationsOff: "Notifications are off for Predella, so reminders can't alert you.",
     turnOn: 'Turn on notifications',
     openSettings: 'Open settings',
-    late: 'Reminders may arrive a few minutes late, because Memento may not set exact alarms.',
+    late: 'Reminders may arrive a few minutes late, because Predella may not set exact alarms.',
     allowExact: 'Allow exact timing',
     exact: {
       title: 'Get reminders on time?',
-      body: 'Android may delay reminders by a few minutes unless Memento may set exact alarms. You can change this later in system settings.',
+      body: 'Android may delay reminders by a few minutes unless Predella may set exact alarms. You can change this later in system settings.',
       allow: 'Allow',
       notNow: 'Not now',
     },
@@ -357,7 +357,7 @@ export const en = {
     },
     channelName: 'Reminders',
     notification: {
-      hiddenTitle: 'Memento reminder',
+      hiddenTitle: 'Predella reminder',
       at: 'Reminder',
       today: 'Today',
       tomorrow: 'Tomorrow',
@@ -374,33 +374,33 @@ export const en = {
     assignEntry: 'Assign {{title}}',
   },
   startup: {
-    loading: 'Opening Memento',
+    loading: 'Opening Predella',
     recovery: {
       title: "Your saved data can't be opened on this device",
-      body: 'Memento found saved data, but the key needed to read it is not on this device. This can happen after restoring a phone backup or moving to a new phone. The unreadable data has been kept, not deleted.',
+      body: 'Predella found saved data, but the key needed to read it is not on this device. This can happen after restoring a phone backup or moving to a new phone. The unreadable data has been kept, not deleted.',
       restoreNote:
-        'If you have a Memento backup file and its password, you can restore it now. Memento opens empty and asks for the file.',
+        'If you have a Predella backup file and its password, you can restore it now. Predella opens empty and asks for the file.',
       restore: 'Restore from a backup',
       startFresh: 'Start fresh',
       confirmTitle: 'Start fresh?',
       confirmBody:
-        'Memento will start with no data. The unreadable data stays on this device and is not deleted.',
+        'Predella will start with no data. The unreadable data stays on this device and is not deleted.',
     },
     error: {
-      title: "Memento can't start",
+      title: "Predella can't start",
       retry: 'Try again',
       'cipher-unavailable':
-        'This build of Memento cannot encrypt your data, so it will not open. Install an official build.',
+        'This build of Predella cannot encrypt your data, so it will not open. Install an official build.',
       'key-store-unavailable':
         'Secure storage is not available right now. Unlock your device and try again.',
       'key-store-failed':
-        'Memento could not store its encryption key securely. No data was created.',
+        'Predella could not store its encryption key securely. No data was created.',
       'newer-than-app':
-        'Your data was saved by a newer version of Memento. Update the app to open it.',
-      'migration-failed': 'Memento could not update its data. Your data was not changed.',
+        'Your data was saved by a newer version of Predella. Update the app to open it.',
+      'migration-failed': 'Predella could not update its data. Your data was not changed.',
       'deletion-unfinished':
-        'Memento could not finish deleting your data, so some of it may still be on this phone. Try again. If that does not help, close Memento and open it again.',
-      'open-failed': 'Memento could not open its data. Your data was not changed.',
+        'Predella could not finish deleting your data, so some of it may still be on this phone. Try again. If that does not help, close Predella and open it again.',
+      'open-failed': 'Predella could not open its data. Your data was not changed.',
     },
   },
   builtIns: {
@@ -429,9 +429,9 @@ export const en = {
     repeat: 'Repeat the password',
     show: 'Show password',
     unrecoverable:
-      'Write this password down. Without it the backup cannot be opened, and nobody can reset it, including Memento.',
+      'Write this password down. Without it the backup cannot be opened, and nobody can reset it, including Predella.',
     create: 'Create backup',
-    keepOpen: 'Keep Memento open. Leaving this screen stops the backup.',
+    keepOpen: 'Keep Predella open. Leaving this screen stops the backup.',
     progress: {
       preparing: 'Preparing your backup',
       photos: 'Adding photo {{done, number}} of {{total, number}}',
@@ -441,7 +441,7 @@ export const en = {
       'The backup could not be created. Your data was not changed. Check that the phone has free space, then try again.',
     readyTitle: 'Now put it somewhere safe',
     readyBody:
-      'The backup was created and checked, but it is not saved yet. Memento keeps no copy of its own.',
+      'The backup was created and checked, but it is not saved yet. Predella keeps no copy of its own.',
     contents:
       'Collections: {{collections, number}} · Entries: {{entries, number}} · Photos: {{photos, number}}',
     megabytes: '{{size, number}} MB',
@@ -457,15 +457,15 @@ export const en = {
   restore: {
     title: 'Restore a backup',
     intro:
-      'Choose a Memento backup file. You will need the password it was made with. You can look at what is in the backup before anything changes.',
+      'Choose a Predella backup file. You will need the password it was made with. You can look at what is in the backup before anything changes.',
     replaces:
-      'Restoring replaces everything in Memento on this phone. To keep what is here now, back it up first.',
+      'Restoring replaces everything in Predella on this phone. To keep what is here now, back it up first.',
     choose: 'Choose a backup file',
     chooseAnother: 'Choose another file',
     passwordIntro: 'Enter the password this backup was made with.',
     password: 'Backup password',
     check: 'Open backup',
-    keepOpen: 'Keep Memento open. Leaving this screen stops the restore.',
+    keepOpen: 'Keep Predella open. Leaving this screen stops the restore.',
     progress: {
       opening: 'Opening the backup',
       checking: 'Checking photo {{done, number}} of {{total, number}}',
@@ -473,9 +473,9 @@ export const en = {
     },
     problem: {
       'not-a-backup':
-        'This file is not a Memento backup, or it is incomplete. Nothing was changed.',
+        'This file is not a Predella backup, or it is incomplete. Nothing was changed.',
       unsupported:
-        'This version of Memento cannot read this backup. Update Memento, then try again. Nothing was changed.',
+        'This version of Predella cannot read this backup. Update Predella, then try again. Nothing was changed.',
       'wrong-passphrase-or-damaged':
         'The backup did not open. Check the password. If it is right, the file is damaged. Nothing was changed.',
       'is-full-backup':
@@ -492,18 +492,18 @@ export const en = {
     apply: 'Restore this backup',
     confirmTitle: 'Replace everything on this phone?',
     confirmBody:
-      'All collections, entries, reminders, and photos now in Memento are deleted and replaced by this backup. This cannot be undone.',
+      'All collections, entries, reminders, and photos now in Predella are deleted and replaced by this backup. This cannot be undone.',
     confirm: 'Replace everything',
     failed:
       'The backup could not be restored. Your data was not changed. Check that the phone has free space, then try again.',
     doneTitle: 'Your backup is restored',
     doneBody: 'Everything from the backup is on this phone again.',
-    continue: 'Open Memento',
+    continue: 'Open Predella',
   },
   exportCollection: {
     title: 'Export collection',
     intro:
-      'This makes an encrypted backup file with only this collection: its entries, reminders, and photos, archived entries included. Use it to keep a copy, or to add the collection to Memento on another phone.',
+      'This makes an encrypted backup file with only this collection: its entries, reminders, and photos, archived entries included. Use it to keep a copy, or to add the collection to Predella on another phone.',
     contents: 'Entries: {{entries, number}} · Photos: {{photos, number}}',
     sharing:
       'If the file is for someone else, they also need the password. Send it to them separately. They can then see everything in this collection.',
@@ -512,11 +512,11 @@ export const en = {
     title: 'Import a collection',
     intro:
       'Choose a file that was made with "Export collection". You will need the password it was made with. You can look at what is in it before anything changes.',
-    keeps: 'The collection is added. Everything already in Memento stays as it is.',
+    keeps: 'The collection is added. Everything already in Predella stays as it is.',
     copy: 'You already have this collection. It will be added again as a separate copy, and the one you have stays as it is.',
     apply: 'Import collection',
     applyCopy: 'Import as a copy',
-    keepOpen: 'Keep Memento open. Leaving this screen stops the import.',
+    keepOpen: 'Keep Predella open. Leaving this screen stops the import.',
     failed:
       'The collection could not be imported. Your data was not changed. Check that the phone has free space, then try again.',
   },
@@ -531,20 +531,20 @@ export const en = {
     },
     backup: {
       title: 'Backups are up to you',
-      body: 'If you lose this phone or remove the app, everything in Memento is gone. To keep it safe, or to move to a new phone, make a backup in Settings.',
+      body: 'If you lose this phone or remove the app, everything in Predella is gone. To keep it safe, or to move to a new phone, make a backup in Settings.',
     },
-    start: 'Start using Memento',
+    start: 'Start using Predella',
   },
   deleteData: {
     title: 'Delete all data',
-    intro: 'This permanently deletes everything Memento keeps on this phone:',
+    intro: 'This permanently deletes everything Predella keeps on this phone:',
     items: {
       entries: 'your collections, entries, and quick notes',
       photos: 'your photos',
       reminders: 'your reminders and their notifications',
       settings: 'your settings, and the keys that encrypt your data',
     },
-    after: 'Memento then starts as if it were new. This cannot be undone.',
+    after: 'Predella then starts as if it were new. This cannot be undone.',
     backups:
       'Backup files you saved or shared are not deleted. With the password you can still restore them.',
     backUpFirst: 'Back up first',
@@ -554,8 +554,8 @@ export const en = {
       'All collections, entries, photos, reminders, and settings on this phone will be deleted. This cannot be undone.',
     olderTitle: 'Delete the older data too?',
     olderBody:
-      'This phone also has older Memento data that could not be opened. It was kept, not deleted. If you continue, it is deleted together with everything else.',
-    failed: 'Memento could not start deleting. Nothing was deleted. Try again.',
+      'This phone also has older Predella data that could not be opened. It was kept, not deleted. If you continue, it is deleted together with everything else.',
+    failed: 'Predella could not start deleting. Nothing was deleted. Try again.',
   },
   settings: {
     appearance: {
@@ -581,7 +581,7 @@ export const en = {
       label: 'Reminders',
       hide: 'Hide reminder content',
       hideHint:
-        'Notifications say "Memento reminder" instead of the entry\'s title, so it does not show on the lock screen.',
+        'Notifications say "Predella reminder" instead of the entry\'s title, so it does not show on the lock screen.',
     },
     backup: {
       open: 'Back up everything',
@@ -599,7 +599,7 @@ export const en = {
     },
     data: {
       label: 'Your data',
-      body: 'Everything you save stays on this device, encrypted. Memento has no account and no cloud, and it sends nothing anywhere.',
+      body: 'Everything you save stays on this device, encrypted. Predella has no account and no cloud, and it sends nothing anywhere.',
     },
     version: 'Version {{version}}',
   },

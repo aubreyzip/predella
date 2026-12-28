@@ -2,7 +2,7 @@ import * as SecureStore from 'expo-secure-store';
 
 import type { DatabaseKeyStore } from '@/database/bootstrap/ports';
 
-export const DATABASE_KEY_NAME = 'memento.database-key.v1';
+export const DATABASE_KEY_NAME = 'predella.database-key.v1';
 
 /**
  * O-019: this-device-only, available after first unlock, and never `requireAuthentication`

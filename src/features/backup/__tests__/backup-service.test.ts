@@ -17,7 +17,7 @@ import { createFakeBackupPorts, memorySource, nodeBackupCrypto } from '../testin
 
 const NOW = '2026-12-23T10:00:00.000Z';
 const PASS = 'synthetic passphrase';
-const NAME = 'Memento-2026-12-23-1200.memento';
+const NAME = 'Predella-2026-12-23-1200.predella';
 const NOTES = BUILT_IN_CATEGORIES.find((c) => c.key === 'GENERAL_NOTES')!.id;
 const quick: BackupKdf = { algorithm: 'argon2id', memoryKiB: 32, passes: 1, parallelism: 4 };
 
@@ -121,7 +121,7 @@ describe('full backup (FR-100, UC-14, T-022)', () => {
     const keyHex = Buffer.from(media.key).toString('hex');
     for (const { path } of backup.manifest.members) {
       const content = Buffer.from(await backup.read(path));
-      for (const local of ['os-id', 'MMD1', keyHex, media.key]) {
+      for (const local of ['os-id', 'PDM1', keyHex, media.key]) {
         expect(content.includes(local)).toBe(false);
       }
     }
@@ -170,7 +170,7 @@ describe('full backup (FR-100, UC-14, T-022)', () => {
   });
 
   it('keeps only the latest backup in the temporary folder', async () => {
-    ports.files.files.set('Memento-old.memento', new Uint8Array(1));
+    ports.files.files.set('Predella-old.predella', new Uint8Array(1));
     await service.createFull(PASS);
     expect([...ports.files.files.keys()]).toEqual([NAME]);
     await service.purgeTemporary();

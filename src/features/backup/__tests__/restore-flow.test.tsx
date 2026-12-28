@@ -74,7 +74,7 @@ describe('restore screen (UC-15)', () => {
     await renderRouter('./src/app', { initialUrl: '/settings' });
     await press('Restore a backup');
     await press('Choose a backup file');
-    expect(await screen.findByText('My backup.memento')).toBeOnTheScreen();
+    expect(await screen.findByText('My backup.predella')).toBeOnTheScreen();
 
     await enterPassword('not the password');
     expect(await screen.findByText(/^The backup did not open\./)).toBeOnTheScreen();
@@ -94,7 +94,7 @@ describe('restore screen (UC-15)', () => {
       await screen.findByRole('header', { name: 'Yedeğiniz geri yüklendi' }),
     ).toBeOnTheScreen();
     expect(await mockStorage.file!.db.all('SELECT id FROM entries')).toHaveLength(2);
-    await press("Memento'yu aç");
+    await press("Predella'yı aç");
     expect(await screen.findByText('Synthetic flat entry')).toBeOnTheScreen();
     await waitFor(() => expect(screen).toHavePathname('/'));
     // The temporary copy is gone and no file is left open.
@@ -106,7 +106,7 @@ describe('restore screen (UC-15)', () => {
     mockPorts.files.picked = new Uint8Array(100);
     await renderRouter('./src/app', { initialUrl: '/restore' });
     await press('Choose a backup file');
-    expect(await screen.findByText(/is not a Memento backup/)).toBeOnTheScreen();
+    expect(await screen.findByText(/is not a Predella backup/)).toBeOnTheScreen();
   });
 
   it('changes nothing when the confirmation is cancelled', async () => {
@@ -126,7 +126,7 @@ describe('restore screen (UC-15)', () => {
     await renderRouter('./src/app', { initialUrl: '/' });
     await press('Restore from a backup');
     await press('Choose a backup file');
-    expect(await screen.findByText('My backup.memento')).toBeOnTheScreen();
+    expect(await screen.findByText('My backup.predella')).toBeOnTheScreen();
     expect(mockStorage.quarantined).toHaveLength(1);
   });
 
@@ -136,7 +136,7 @@ describe('restore screen (UC-15)', () => {
     await enterPassword(SAMPLE_PASS);
     await press('Restore this backup');
     await act(async () => alert.mock.calls[0][2][1].onPress());
-    await press("Memento'yu aç");
+    await press("Predella'yı aç");
     await waitFor(() => expect(screen).toHavePathname('/'));
     const collections = () =>
       mockStorage.file!.db.all<{ id: string }>('SELECT id FROM collections ORDER BY rowid');

@@ -95,7 +95,7 @@ export function SettingsScreen() {
           </Section>
           <View style={styles.colophon}>
             <Text style={[typography.heading, styles.wordmark, { color: c.textPrimary }]}>
-              Memento
+              Predella
             </Text>
             <Text style={[typography.caption, { color: c.textSecondary }]}>
               {[t('app.tagline'), version ? t('settings.version', { version }) : null]

@@ -17,7 +17,7 @@ const POINTS = [
 ] as const satisfies readonly { key: string; icon: IconName }[];
 
 /**
- * The first-run introduction (FR-001, UC-01): what Memento is for, that everything stays on
+ * The first-run introduction (FR-001, UC-01): what Predella is for, that everything stays on
  * this phone, and that backups are up to the user (O-018). Language and appearance can be chosen
  * right here and apply at once. Shown again after "Delete all data" (O-033).
  */
@@ -30,7 +30,7 @@ export function IntroductionScreen({ onDone }: { onDone: () => void }) {
       footer={<Button stretch variant="filled" label={t('introduction.start')} onPress={onDone} />}>
       <View>
         <Text accessibilityRole="header" style={[typography.display, { color: c.textPrimary }]}>
-          Memento
+          Predella
         </Text>
         <Text style={[typography.body, { color: c.textSecondary }]}>{t('app.tagline')}</Text>
       </View>

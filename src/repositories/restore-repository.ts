@@ -8,7 +8,7 @@ import { BACKUP_SETTING_KEYS } from '@/domain/backup';
 import { BACKUP_TABLES, type BackupMemberName, type BackupRow } from './backup-repository';
 import { nextSortOrder } from './repository-deps';
 
-/** Rows that cannot have come from a complete Memento backup. Holds no content. */
+/** Rows that cannot have come from a complete Predella backup. Holds no content. */
 export class InvalidRecordsError extends Error {
   constructor() {
     super('The records of the backup are not valid');

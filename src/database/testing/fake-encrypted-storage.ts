@@ -50,7 +50,7 @@ export class FakeEncryptedStorage {
     quarantine: async (stamp) => {
       if (this.openConnections.size > 0) throw new Error('Quarantine with an open connection');
       if (!this.file) return [];
-      const names = [`memento.db.quarantine-${stamp}`];
+      const names = [`predella.db.quarantine-${stamp}`];
       this.quarantined.push({ names, file: this.file });
       this.file = null;
       return names;

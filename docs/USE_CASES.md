@@ -1,4 +1,4 @@
-# Use Cases — Memento
+# Use Cases — Predella
 
 **Version:** 0.1  
 **Date:** 8 November 2026
@@ -7,7 +7,7 @@
 
 ### Primary actor
 
-- **App User:** Owns the local Memento installation and all information stored in it.
+- **App User:** Owns the local Predella installation and all information stored in it.
 
 ### Supporting actors / external systems
 
@@ -46,7 +46,7 @@ See [`diagrams/use-case-overview.mmd`](./diagrams/use-case-overview.mmd).
 
 ### UC-01 — Complete first-run setup
 
-**Goal:** Prepare Memento for first use without requiring account creation.
+**Goal:** Prepare Predella for first use without requiring account creation.
 
 **Preconditions:** App is installed and opened for the first time.
 
@@ -64,7 +64,7 @@ See [`diagrams/use-case-overview.mmd`](./diagrams/use-case-overview.mmd).
 - If a database file exists but its key is missing or does not open it (for example, after an OS-level device restore or a device transfer), do not delete or recreate the database automatically (O-019, SDD §8.1.1):
   1. App moves the unreadable database aside to a quarantine name.
   2. App explains that the existing data cannot be opened on this device.
-  3. User chooses **Restore from a Memento backup** (continues with UC-15) or **Start fresh** (creates a new empty database).
+  3. User chooses **Restore from a Predella backup** (continues with UC-15) or **Start fresh** (creates a new empty database).
   4. The quarantined file is kept unless the user separately confirms its deletion.
   These screens use the System appearance and language, because saved preferences are inside the unreadable database (O-044).
 
@@ -241,7 +241,7 @@ See [`diagrams/use-case-overview.mmd`](./diagrams/use-case-overview.mmd).
 
 ### UC-15 — Import or restore a backup
 
-**Goal:** Restore data from a Memento backup.
+**Goal:** Restore data from a Predella backup.
 
 **Main flow:**
 1. User selects Import Backup and chooses a file.
@@ -278,4 +278,4 @@ See [`diagrams/backup-restore-flow.mmd`](./diagrams/backup-restore-flow.mmd).
 
 ## 6. Use-case scope boundary
 
-The OS may provide file sharing, photo selection, notifications, and biometrics. Memento does not provide a network account, remote sync, user-to-user sharing, or cloud backup in V1.
+The OS may provide file sharing, photo selection, notifications, and biometrics. Predella does not provide a network account, remote sync, user-to-user sharing, or cloud backup in V1.

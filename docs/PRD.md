@@ -1,25 +1,25 @@
-# Product Requirements Document — Memento
+# Product Requirements Document — Predella
 
 **Document:** PRD  
 **Version:** 0.1  
 **Date:** 8 November 2026  
 **Status:** Planning baseline  
-**Product name:** Memento  
+**Product name:** Predella  
 **Tagline:** Remember the little things.
 
 ## 1. Executive summary
 
-Memento is a private, offline-first mobile application that helps a person remember, organize, and act on information that matters in everyday life. Users create collections for people, spaces, projects, events, or other subjects. Within each collection, they save entries under predefined or custom categories.
+Predella is a private, offline-first mobile application that helps a person remember, organize, and act on information that matters in everyday life. Users create collections for people, spaces, projects, events, or other subjects. Within each collection, they save entries under predefined or custom categories.
 
 Examples include remembering a partner's favorite flowers, keeping a list of books a friend wants to read, planning places to visit, tracking repairs around the home, recording important dates, or collecting project ideas.
 
-Memento is not limited to romantic relationships and is not intended to be a surveillance, social-network, or multi-user collaboration product. In V1, the data belongs to the individual app user and stays on the device unless the user explicitly exports it.
+Predella is not limited to romantic relationships and is not intended to be a surveillance, social-network, or multi-user collaboration product. In V1, the data belongs to the individual app user and stays on the device unless the user explicitly exports it.
 
 ## 2. Vision and product promise
 
 **Vision:** Make it effortless to preserve the small details that are easy to forget and useful to remember.
 
-**Product promise:** Memento gives users one calm, organized place to capture information, find it later, and turn selected ideas into actions.
+**Product promise:** Predella gives users one calm, organized place to capture information, find it later, and turn selected ideas into actions.
 
 **Experience principle:** Remembering should be easier than organizing. Users must be able to capture a thought quickly and classify it later.
 
@@ -27,7 +27,7 @@ Memento is not limited to romantic relationships and is not intended to be a sur
 
 People collect useful information across conversations, messages, browser tabs, notes, screenshots, and memory. This information becomes fragmented or forgotten. Generic notes apps can store it, but they do not naturally connect a person or space to relevant categories, statuses, dates, tags, and reminders.
 
-Memento addresses this by providing:
+Predella addresses this by providing:
 
 - A flexible way to group information by subject (collections).
 - Reusable ways to classify information (categories and templates).
@@ -132,7 +132,7 @@ The Inbox is a built-in, system-managed destination for unsorted entries. The us
 
 ### Journey A — Remember something about a person
 
-1. Open Memento.
+1. Open Predella.
 2. Tap Quick Add.
 3. Enter a short note, e.g. “Would love a dark green handbag”.
 4. Save to Inbox.
@@ -215,7 +215,7 @@ Quick Add should be available from the primary app shell and major content scree
 
 ### 10.1 Brand
 
-- Name: **Memento** (working name; public store/trademark clearance is still required).
+- Name: **Predella** (O-080). Google Play title: "Predella: Life Organizer". The trademark check is still required.
 - Tagline: **Remember the little things.**
 - Personality: warm, minimal, personal, modern, calm, and welcoming.
 - Avoid: corporate task-manager styling, excessive hearts/romantic decoration, clutter, or a childish aesthetic.
@@ -242,7 +242,7 @@ Use semantic design tokens rather than hardcoding color values throughout compon
 
 ## 11. Privacy and trust posture
 
-Memento stores personal notes about people and places. The product must:
+Predella stores personal notes about people and places. The product must:
 
 - Explain that information is stored locally in V1.
 - Avoid requesting contacts, location, microphone, or camera permissions unless a specific user-initiated feature needs them. Photo selection should use the system picker.
@@ -250,8 +250,8 @@ Memento stores personal notes about people and places. The product must:
 - Never transmit user-created entry content to a service.
 - Provide full data export and permanent deletion.
 - Explain the consequences of losing an unbacked-up device.
-- Explain that reminder notifications are shown and held by the operating system outside Memento's encrypted database, and offer "Hide reminder content" so they show no entry details (O-030, O-070). Ask for notification and exact-alarm access only when the user first saves a reminder (O-069).
-- Explain that Memento's data is deliberately excluded from automatic phone backups and phone-to-phone transfers, so moving to a new phone requires a Memento backup (O-018). Users may keep exported backup files wherever they like, including cloud storage.
+- Explain that reminder notifications are shown and held by the operating system outside Predella's encrypted database, and offer "Hide reminder content" so they show no entry details (O-030, O-070). Ask for notification and exact-alarm access only when the user first saves a reminder (O-069).
+- Explain that Predella's data is deliberately excluded from automatic phone backups and phone-to-phone transfers, so moving to a new phone requires a Predella backup (O-018). Users may keep exported backup files wherever they like, including cloud storage.
 - Encourage users not to save passwords, financial credentials, or highly sensitive personal data, and to record information respectfully.
 
 Local storage does not remove the user's privacy responsibilities or guarantee that a device backup is encrypted. The privacy policy and store disclosures must accurately describe actual implementation and platform behavior.

@@ -11,6 +11,6 @@ flowchart TD
     Probe -- Yes --> Normal[State B: migrate if needed, open Home]
     Probe -- No: wrong key --> Quarantine[States C/D: close connections,<br/>move DB + -wal/-shm/-journal<br/>to .quarantine-timestamp]
     Quarantine --> Recovery[Recovery screen]
-    Recovery -- Restore from a Memento backup --> Import[UC-15 import into a new database]
+    Recovery -- Restore from a Predella backup --> Import[UC-15 import into a new database]
     Recovery -- Start fresh --> Fresh[Create new empty database;<br/>quarantined file kept]
     Fresh -. separate explicit confirmation .-> Purge[Delete quarantined file]

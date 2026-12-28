@@ -3,7 +3,7 @@ import type { DatabaseKeyStore } from '@/database/bootstrap/ports';
 import { hexToBytes } from '@/features/photos/media-cipher';
 
 /** SecureStore entry of the media key, separate from the database key (O-008, O-019). */
-export const MEDIA_KEY_NAME = 'memento.media-key.v1';
+export const MEDIA_KEY_NAME = 'predella.media-key.v1';
 
 export class MediaKeyUnreadableError extends Error {
   constructor() {

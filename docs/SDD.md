@@ -1,4 +1,4 @@
-# Software Design Description — Memento
+# Software Design Description — Predella
 
 **Version:** 0.1  
 **Date:** 8 November 2026  
@@ -6,7 +6,7 @@
 
 ## 1. Purpose
 
-This document describes the proposed architecture for Memento V1. The architecture is intentionally small: one cross-platform mobile application, local persistence, and native OS capabilities. It should be easy for one developer to understand and maintain, while keeping boundaries that permit future capabilities without implementing them now.
+This document describes the proposed architecture for Predella V1. The architecture is intentionally small: one cross-platform mobile application, local persistence, and native OS capabilities. It should be easy for one developer to understand and maintain, while keeping boundaries that permit future capabilities without implementing them now.
 
 ## 2. Architecture summary
 
@@ -110,7 +110,7 @@ Responsibilities:
 ## 6. Suggested repository structure
 
 ```text
-memento/
+predella/
 ├── src/
 │   ├── app/                     # Expo Router routes and layouts (Expo SDK 58 template convention)
 │   │   ├── (tabs)/
@@ -253,7 +253,7 @@ Keys: one database key and one media key, each 32 random bytes from a CSPRNG, st
 
 **Recovery screen** (UC-01): explains that the existing data cannot be opened on this device and offers:
 
-1. **Restore from a Memento backup.** Runs the normal import flow (UC-15) into a new database.
+1. **Restore from a Predella backup.** Runs the normal import flow (UC-15) into a new database.
 2. **Start fresh.** Creates a new, empty database. The quarantined file is kept. Deleting it requires a separate, explicit confirmation, offered on this screen and in Settings → Data Management.
 
 **Implementation (Phase 1 slice 5b):** `src/database/bootstrap/open-encrypted-database.ts` (state machine, device-independent), wired to device modules in `start-database.ts` (expo-sqlite with `useSQLCipher: true`, SecureStore, `expo-crypto` `getRandomBytes`, Expo FileSystem). Refinements of O-019 made while implementing: a key-store **read error** (for example storage not yet available) is reported as an error and never treated as a missing key, so it can never trigger a quarantine; a 0-byte database file counts as no database; the new key is read back before a database is created with it; a database newer than the app, or a failed migration, shows an error and leaves the file untouched; WAL journal mode is enabled after keying. `DatabaseGate` renders a loading screen, then the app, the recovery screen, or an error screen with "Try again". "Restore from a backup" on the recovery screen (Phase 5 slice 4) creates a new, empty database as "Start fresh" does, keeps the quarantined file, and opens the normal restore (§10.4) in it. **Interim gap:** deleting quarantined files is not offered yet (planned with Data Management, O-033). Verified with a fake encrypted store in Jest; real SQLCipher behavior is gates G1–G4.
@@ -304,7 +304,7 @@ Start with parameterized local SQL. SQLite FTS5 may be enabled for title/descrip
 - Keep all temporary plaintext (decrypted media for display, restore staging, export temp files) under one app-private temporary directory. Purge it at startup and after each operation completes or fails. Purge decrypted media caches when the app locks.
 - **Implementation (Phase 2–3, 16 Nov 2026; O-008, O-031, O-059):**
   - Intake: the system photo picker, library only (no camera or microphone permission; the picker plugin's `CAMERA` and `RECORD_AUDIO` are removed). Photos over 20 MB are skipped. Each photo is re-encoded with `expo-image-manipulator` to JPEG, long edge 2048 px (thumbnail 320 px), which drops EXIF and GPS. Settings live in `PHOTO_INTAKE` and `LIMITS` (O-056).
-  - Encryption: AES-256-GCM from `expo-crypto` with a per-install media key (random 256-bit, SecureStore, same options as the database key, created on first use, never overwritten if unreadable). File layout `"MMD1" | 12-byte IV | ciphertext | 16-byte tag`; the AAD is `memento-media-v1|<attachment id>|<original or thumbnail>`.
+  - Encryption: AES-256-GCM from `expo-crypto` with a per-install media key (random 256-bit, SecureStore, same options as the database key, created on first use, never overwritten if unreadable). File layout `"PDM1" | 12-byte IV | ciphertext | 16-byte tag`; the AAD is `predella-media-v1|<attachment id>|<original or thumbnail>`.
   - Storage: `<documents>/media/<uuid>.bin` and `<uuid>.thumb.bin`, written as `.tmp` then renamed; the row in `entry_attachments` is inserted after both files exist, and the files are removed if the insert fails.
   - Display: decrypted in memory and shown as a `data:` URI; no plaintext file is written for viewing.
   - Cleanup: the photo service deletes files after deleting a photo, entry, or collection. At startup, interrupted `.tmp` writes and the picker's and re-encoder's cache folders are purged. Complete files without a row are not swept, so media of a quarantined database (O-019) is never deleted automatically.
@@ -322,15 +322,15 @@ Start with parameterized local SQL. SQLite FTS5 may be enabled for title/descrip
 
 ### 10.2 Archive layout (format version 1)
 
-Implemented in Phase 5 slice 3, `src/features/backup/backup-format.ts`. One `.memento` file, integers big-endian:
+Implemented in Phase 5 slice 3, `src/features/backup/backup-format.ts`. One `.predella` file, integers big-endian:
 
 ```text
-"MMBK" | header length (uint32) | header (JSON: formatVersion, kdf, salt)
+"PDBK" | header length (uint32) | header (JSON: formatVersion, kdf, salt)
 member | member | …
 manifest | manifest length (uint32)
 ```
 
-- Each member and the manifest is its own AES-256-GCM blob, `IV (12) | ciphertext | tag (16)`, with the additional data `memento-backup-v1|<path>` (O-007).
+- Each member and the manifest is its own AES-256-GCM blob, `IV (12) | ciphertext | tag (16)`, with the additional data `predella-backup-v1|<path>` (O-007).
 - Members: `media/<id>.bin` and `media/<id>.thumb.bin` (decrypted from this phone's store, then sealed with the backup key), then `records/<name>.json` for settings, collection-types, categories, collections, entries, links, tags, entry-tags, attachments, and reminders.
 - The manifest holds the scope, app version, database schema version, creation time, row counts, and each member's path, offset, length, and SHA-256. It is encrypted and comes last, so a backup is written in one pass and its contents and structure are not visible without the password.
 - Records are rows with their column names. `BACKUP_TABLES` (`src/repositories/backup-repository.ts`) lists every column that is included or left out on purpose; a test compares it with the schema. Device-local columns (file paths, media encryption, notification IDs) are left out. The schema version lets a later app load an older backup into its own schema and migrate it.
@@ -439,11 +439,11 @@ Platform constraints verified against official documentation on 8 Nov 2026:
 - SQLCipher protects the database file, not separately stored media.
 - SecureStore items may have platform-specific uninstall/restore behavior; users need explicit manual backup guidance.
 - No backup means data may be lost if the device is lost, damaged, or the app's encryption key is unavailable.
-- Because OS backups are excluded (§12.4), a new phone, a factory reset, or a reinstall starts empty unless the user restores a Memento backup.
+- Because OS backups are excluded (§12.4), a new phone, a factory reset, or a reinstall starts empty unless the user restores a Predella backup.
 
 ### 12.4 OS device-backup exclusion (Confirmed O-018)
 
-Memento's private data must not travel in automatic OS backups or device-to-device transfers. Users move data only through Memento backups (§10).
+Predella's private data must not travel in automatic OS backups or device-to-device transfers. Users move data only through Predella backups (§10).
 
 **Android.** All three of the following are required:
 

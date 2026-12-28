@@ -15,7 +15,7 @@ import {
 /** An empty file outside the database, which is itself deleted. */
 const pendingFile = () => new File(Paths.document, 'delete-all-data.pending');
 
-/** Everything Memento keeps on this phone (O-033). Add new kinds of stored data here. */
+/** Everything Predella keeps on this phone (O-033). Add new kinds of stored data here. */
 export const deviceData: DeviceData = {
   isDeletionPending: async () => pendingFile().exists,
   async setDeletionPending(pending) {

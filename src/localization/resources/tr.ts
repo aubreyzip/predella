@@ -347,14 +347,14 @@ export const tr: PartialTranslationResource = {
     passed: 'Zamanı geçti',
     toggle: 'Hatırlatıcı {{timing}}',
     paused: 'Bu kayıt arşivdeyken hatırlatıcılar uyarmaz.',
-    notificationsOff: "Memento'nun bildirimleri kapalı, bu yüzden hatırlatıcılar uyaramaz.",
+    notificationsOff: "Predella'nın bildirimleri kapalı, bu yüzden hatırlatıcılar uyaramaz.",
     turnOn: 'Bildirimleri aç',
     openSettings: 'Ayarları aç',
-    late: 'Memento tam zamanlı alarm kuramadığı için hatırlatıcılar birkaç dakika gecikebilir.',
+    late: 'Predella tam zamanlı alarm kuramadığı için hatırlatıcılar birkaç dakika gecikebilir.',
     allowExact: 'Tam zamanlamaya izin ver',
     exact: {
       title: 'Hatırlatıcılar tam zamanında gelsin mi?',
-      body: "Memento'nun tam zamanlı alarm kurmasına izin verilmezse Android hatırlatıcıları birkaç dakika geciktirebilir. Bunu daha sonra sistem ayarlarından değiştirebilirsiniz.",
+      body: "Predella'nın tam zamanlı alarm kurmasına izin verilmezse Android hatırlatıcıları birkaç dakika geciktirebilir. Bunu daha sonra sistem ayarlarından değiştirebilirsiniz.",
       allow: 'İzin ver',
       notNow: 'Şimdi değil',
     },
@@ -365,7 +365,7 @@ export const tr: PartialTranslationResource = {
     },
     channelName: 'Hatırlatıcılar',
     notification: {
-      hiddenTitle: 'Memento hatırlatıcısı',
+      hiddenTitle: 'Predella hatırlatıcısı',
       at: 'Hatırlatıcı',
       today: 'Bugün',
       tomorrow: 'Yarın',
@@ -382,33 +382,33 @@ export const tr: PartialTranslationResource = {
     assignEntry: '{{title}} kaydını yerleştir',
   },
   startup: {
-    loading: 'Memento açılıyor',
+    loading: 'Predella açılıyor',
     recovery: {
       title: 'Kayıtlı verileriniz bu cihazda açılamıyor',
-      body: 'Memento kayıtlı veriler buldu, ancak bunları okumak için gereken anahtar bu cihazda yok. Bu durum bir telefon yedeğini geri yükledikten veya yeni bir telefona geçtikten sonra oluşabilir. Okunamayan veriler silinmedi, saklandı.',
+      body: 'Predella kayıtlı veriler buldu, ancak bunları okumak için gereken anahtar bu cihazda yok. Bu durum bir telefon yedeğini geri yükledikten veya yeni bir telefona geçtikten sonra oluşabilir. Okunamayan veriler silinmedi, saklandı.',
       restoreNote:
-        'Bir Memento yedek dosyanız ve parolası varsa şimdi geri yükleyebilirsiniz. Memento boş olarak açılır ve dosyayı sorar.',
+        'Bir Predella yedek dosyanız ve parolası varsa şimdi geri yükleyebilirsiniz. Predella boş olarak açılır ve dosyayı sorar.',
       restore: 'Yedekten geri yükle',
       startFresh: 'Sıfırdan başla',
       confirmTitle: 'Sıfırdan başlansın mı?',
       confirmBody:
-        'Memento veri olmadan başlayacak. Okunamayan veriler bu cihazda kalır ve silinmez.',
+        'Predella veri olmadan başlayacak. Okunamayan veriler bu cihazda kalır ve silinmez.',
     },
     error: {
-      title: 'Memento başlatılamıyor',
+      title: 'Predella başlatılamıyor',
       retry: 'Tekrar dene',
       'cipher-unavailable':
-        'Bu Memento sürümü verilerinizi şifreleyemediği için açılmayacak. Resmî bir sürüm yükleyin.',
+        'Bu Predella sürümü verilerinizi şifreleyemediği için açılmayacak. Resmî bir sürüm yükleyin.',
       'key-store-unavailable':
         'Güvenli depolama şu anda kullanılamıyor. Cihazınızın kilidini açıp tekrar deneyin.',
       'key-store-failed':
-        'Memento şifreleme anahtarını güvenli şekilde saklayamadı. Hiç veri oluşturulmadı.',
+        'Predella şifreleme anahtarını güvenli şekilde saklayamadı. Hiç veri oluşturulmadı.',
       'newer-than-app':
-        "Verileriniz Memento'nun daha yeni bir sürümüyle kaydedildi. Açmak için uygulamayı güncelleyin.",
-      'migration-failed': 'Memento verilerini güncelleyemedi. Verileriniz değiştirilmedi.',
+        "Verileriniz Predella'nın daha yeni bir sürümüyle kaydedildi. Açmak için uygulamayı güncelleyin.",
+      'migration-failed': 'Predella verilerini güncelleyemedi. Verileriniz değiştirilmedi.',
       'deletion-unfinished':
-        "Memento verilerinizi silmeyi tamamlayamadı, bir kısmı hâlâ bu telefonda olabilir. Tekrar deneyin. İşe yaramazsa Memento'yu kapatıp yeniden açın.",
-      'open-failed': 'Memento verilerini açamadı. Verileriniz değiştirilmedi.',
+        "Predella verilerinizi silmeyi tamamlayamadı, bir kısmı hâlâ bu telefonda olabilir. Tekrar deneyin. İşe yaramazsa Predella'yı kapatıp yeniden açın.",
+      'open-failed': 'Predella verilerini açamadı. Verileriniz değiştirilmedi.',
     },
   },
   builtIns: {
@@ -437,9 +437,9 @@ export const tr: PartialTranslationResource = {
     repeat: 'Parolayı tekrar girin',
     show: 'Parolayı göster',
     unrecoverable:
-      'Bu parolayı bir yere yazın. Parola olmadan yedek açılamaz ve Memento dahil hiç kimse onu sıfırlayamaz.',
+      'Bu parolayı bir yere yazın. Parola olmadan yedek açılamaz ve Predella dahil hiç kimse onu sıfırlayamaz.',
     create: 'Yedek oluştur',
-    keepOpen: "Memento'yu açık tutun. Bu ekrandan çıkmak yedeklemeyi durdurur.",
+    keepOpen: "Predella'yı açık tutun. Bu ekrandan çıkmak yedeklemeyi durdurur.",
     progress: {
       preparing: 'Yedeğiniz hazırlanıyor',
       photos: 'Fotoğraf ekleniyor: {{done, number}} / {{total, number}}',
@@ -449,7 +449,7 @@ export const tr: PartialTranslationResource = {
       'Yedek oluşturulamadı. Verileriniz değişmedi. Telefonda boş alan olduğunu kontrol edip tekrar deneyin.',
     readyTitle: 'Şimdi güvenli bir yere koyun',
     readyBody:
-      'Yedek oluşturuldu ve kontrol edildi, ancak henüz kaydedilmedi. Memento kendisi için bir kopya saklamaz.',
+      'Yedek oluşturuldu ve kontrol edildi, ancak henüz kaydedilmedi. Predella kendisi için bir kopya saklamaz.',
     contents:
       'Koleksiyon: {{collections, number}} · Kayıt: {{entries, number}} · Fotoğraf: {{photos, number}}',
     megabytes: '{{size, number}} MB',
@@ -465,24 +465,24 @@ export const tr: PartialTranslationResource = {
   restore: {
     title: 'Yedeği geri yükle',
     intro:
-      'Bir Memento yedek dosyası seçin. Yedeğin oluşturulduğu parola gerekir. Hiçbir şey değişmeden önce yedekte ne olduğunu görebilirsiniz.',
+      'Bir Predella yedek dosyası seçin. Yedeğin oluşturulduğu parola gerekir. Hiçbir şey değişmeden önce yedekte ne olduğunu görebilirsiniz.',
     replaces:
-      "Geri yükleme, bu telefondaki Memento'da bulunan her şeyin yerine geçer. Şu an burada olanları korumak için önce yedekleyin.",
+      "Geri yükleme, bu telefondaki Predella'da bulunan her şeyin yerine geçer. Şu an burada olanları korumak için önce yedekleyin.",
     choose: 'Yedek dosyası seç',
     chooseAnother: 'Başka bir dosya seç',
     passwordIntro: 'Bu yedeğin oluşturulduğu parolayı girin.',
     password: 'Yedek parolası',
     check: 'Yedeği aç',
-    keepOpen: "Memento'yu açık tutun. Bu ekrandan çıkmak geri yüklemeyi durdurur.",
+    keepOpen: "Predella'yı açık tutun. Bu ekrandan çıkmak geri yüklemeyi durdurur.",
     progress: {
       opening: 'Yedek açılıyor',
       checking: 'Fotoğraf kontrol ediliyor: {{done, number}} / {{total, number}}',
       photos: 'Fotoğraf geri yükleniyor: {{done, number}} / {{total, number}}',
     },
     problem: {
-      'not-a-backup': 'Bu dosya bir Memento yedeği değil ya da eksik. Hiçbir şey değişmedi.',
+      'not-a-backup': 'Bu dosya bir Predella yedeği değil ya da eksik. Hiçbir şey değişmedi.',
       unsupported:
-        "Memento'nun bu sürümü bu yedeği okuyamıyor. Memento'yu güncelleyip tekrar deneyin. Hiçbir şey değişmedi.",
+        "Predella'nın bu sürümü bu yedeği okuyamıyor. Predella'yı güncelleyip tekrar deneyin. Hiçbir şey değişmedi.",
       'wrong-passphrase-or-damaged':
         'Yedek açılmadı. Parolayı kontrol edin. Parola doğruysa dosya hasarlıdır. Hiçbir şey değişmedi.',
       'is-full-backup':
@@ -499,18 +499,18 @@ export const tr: PartialTranslationResource = {
     apply: 'Bu yedeği geri yükle',
     confirmTitle: 'Bu telefondaki her şey değiştirilsin mi?',
     confirmBody:
-      "Şu an Memento'da olan tüm koleksiyonlar, kayıtlar, hatırlatıcılar ve fotoğraflar silinir ve yerlerine bu yedek gelir. Bu işlem geri alınamaz.",
+      "Şu an Predella'da olan tüm koleksiyonlar, kayıtlar, hatırlatıcılar ve fotoğraflar silinir ve yerlerine bu yedek gelir. Bu işlem geri alınamaz.",
     confirm: 'Her şeyi değiştir',
     failed:
       'Yedek geri yüklenemedi. Verileriniz değişmedi. Telefonda boş alan olduğunu kontrol edip tekrar deneyin.',
     doneTitle: 'Yedeğiniz geri yüklendi',
     doneBody: 'Yedekteki her şey yeniden bu telefonda.',
-    continue: "Memento'yu aç",
+    continue: "Predella'yı aç",
   },
   exportCollection: {
     title: 'Koleksiyonu dışa aktar',
     intro:
-      "Yalnızca bu koleksiyonu içeren şifreli bir yedek dosyası oluşturur: arşivlenenler dahil kayıtları, hatırlatıcıları ve fotoğrafları. Bir kopya saklamak ya da koleksiyonu başka bir telefondaki Memento'ya eklemek için kullanın.",
+      "Yalnızca bu koleksiyonu içeren şifreli bir yedek dosyası oluşturur: arşivlenenler dahil kayıtları, hatırlatıcıları ve fotoğrafları. Bir kopya saklamak ya da koleksiyonu başka bir telefondaki Predella'ya eklemek için kullanın.",
     contents: 'Kayıt: {{entries, number}} · Fotoğraf: {{photos, number}}',
     sharing:
       'Dosya başka biri içinse ona parola da gerekir. Parolayı ayrı gönderin. Bu kişi koleksiyondaki her şeyi görebilir.',
@@ -519,11 +519,11 @@ export const tr: PartialTranslationResource = {
     title: 'Koleksiyon içe aktar',
     intro:
       '"Koleksiyonu dışa aktar" ile oluşturulmuş bir dosya seçin. Dosyanın oluşturulduğu parola gerekir. Hiçbir şey değişmeden önce içinde ne olduğunu görebilirsiniz.',
-    keeps: "Koleksiyon eklenir. Memento'da bulunan her şey olduğu gibi kalır.",
+    keeps: "Koleksiyon eklenir. Predella'da bulunan her şey olduğu gibi kalır.",
     copy: 'Bu koleksiyon sizde zaten var. Ayrı bir kopya olarak yeniden eklenecek, sizdeki olduğu gibi kalacak.',
     apply: 'Koleksiyonu içe aktar',
     applyCopy: 'Kopya olarak içe aktar',
-    keepOpen: "Memento'yu açık tutun. Bu ekrandan çıkmak içe aktarmayı durdurur.",
+    keepOpen: "Predella'yı açık tutun. Bu ekrandan çıkmak içe aktarmayı durdurur.",
     failed:
       'Koleksiyon içe aktarılamadı. Verileriniz değişmedi. Telefonda boş alan olduğunu kontrol edip tekrar deneyin.',
   },
@@ -538,20 +538,20 @@ export const tr: PartialTranslationResource = {
     },
     backup: {
       title: 'Yedekleme size bağlı',
-      body: "Bu telefonu kaybederseniz ya da uygulamayı kaldırırsanız Memento'daki her şey gider. Verilerinizi korumak ya da yeni bir telefona geçmek için Ayarlar'dan yedek alın.",
+      body: "Bu telefonu kaybederseniz ya da uygulamayı kaldırırsanız Predella'daki her şey gider. Verilerinizi korumak ya da yeni bir telefona geçmek için Ayarlar'dan yedek alın.",
     },
-    start: "Memento'yu kullanmaya başla",
+    start: "Predella'yı kullanmaya başla",
   },
   deleteData: {
     title: 'Tüm verileri sil',
-    intro: "Bu işlem Memento'nun bu telefonda sakladığı her şeyi kalıcı olarak siler:",
+    intro: "Bu işlem Predella'nın bu telefonda sakladığı her şeyi kalıcı olarak siler:",
     items: {
       entries: 'koleksiyonlarınız, kayıtlarınız ve hızlı notlarınız',
       photos: 'fotoğraflarınız',
       reminders: 'hatırlatıcılarınız ve bildirimleri',
       settings: 'ayarlarınız ve verilerinizi şifreleyen anahtarlar',
     },
-    after: 'Memento ardından yeni yüklenmiş gibi başlar. Bu işlem geri alınamaz.',
+    after: 'Predella ardından yeni yüklenmiş gibi başlar. Bu işlem geri alınamaz.',
     backups:
       'Kaydettiğiniz ya da paylaştığınız yedek dosyaları silinmez. Parolasıyla onları yine geri yükleyebilirsiniz.',
     backUpFirst: 'Önce yedekle',
@@ -561,8 +561,8 @@ export const tr: PartialTranslationResource = {
       'Bu telefondaki tüm koleksiyonlar, kayıtlar, fotoğraflar, hatırlatıcılar ve ayarlar silinecek. Bu işlem geri alınamaz.',
     olderTitle: 'Eski veriler de silinsin mi?',
     olderBody:
-      'Bu telefonda açılamayan eski Memento verileri de var. Silinmemiş, saklanmıştı. Devam ederseniz diğer her şeyle birlikte silinir.',
-    failed: 'Memento silmeye başlayamadı. Hiçbir şey silinmedi. Tekrar deneyin.',
+      'Bu telefonda açılamayan eski Predella verileri de var. Silinmemiş, saklanmıştı. Devam ederseniz diğer her şeyle birlikte silinir.',
+    failed: 'Predella silmeye başlayamadı. Hiçbir şey silinmedi. Tekrar deneyin.',
   },
   settings: {
     appearance: {
@@ -588,7 +588,7 @@ export const tr: PartialTranslationResource = {
       label: 'Hatırlatıcılar',
       hide: 'Hatırlatıcı içeriğini gizle',
       hideHint:
-        'Bildirimlerde kaydın başlığı yerine "Memento hatırlatıcısı" yazar, böylece kilit ekranında görünmez.',
+        'Bildirimlerde kaydın başlığı yerine "Predella hatırlatıcısı" yazar, böylece kilit ekranında görünmez.',
     },
     backup: {
       open: 'Her şeyi yedekle',
@@ -606,7 +606,7 @@ export const tr: PartialTranslationResource = {
     },
     data: {
       label: 'Verileriniz',
-      body: "Kaydettiğiniz her şey bu cihazda, şifrelenmiş olarak kalır. Memento'nun hesabı ya da bulutu yoktur ve hiçbir yere bir şey göndermez.",
+      body: "Kaydettiğiniz her şey bu cihazda, şifrelenmiş olarak kalır. Predella'nın hesabı ya da bulutu yoktur ve hiçbir yere bir şey göndermez.",
     },
     version: 'Sürüm {{version}}',
   },

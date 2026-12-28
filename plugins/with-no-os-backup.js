@@ -1,4 +1,4 @@
-// O-018 (Android): exclude all Memento app data from OS cloud backup AND device-to-device
+// O-018 (Android): exclude all Predella app data from OS cloud backup AND device-to-device
 // transfer. `allowBackup="false"` alone does not stop device transfer on some devices
 // (Android docs), so explicit data extraction rules are required (SDD §12.4).
 // Prototype: experiments/phase-0/native-probe/plugins/withNoOsBackup.js.
@@ -6,8 +6,8 @@ const fs = require('fs');
 const path = require('path');
 const { AndroidConfig, withAndroidManifest, withDangerousMod } = require('expo/config-plugins');
 
-const EXTRACTION_RULES = 'memento_data_extraction_rules';
-const FULL_BACKUP_RULES = 'memento_full_backup_content';
+const EXTRACTION_RULES = 'predella_data_extraction_rules';
+const FULL_BACKUP_RULES = 'predella_full_backup_content';
 
 /** Every domain Android defines for data extraction rules (Android 12+). */
 const DOMAINS = [

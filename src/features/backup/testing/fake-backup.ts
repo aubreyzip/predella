@@ -66,8 +66,8 @@ export class MemoryBackupFiles implements BackupFiles {
   picked: Uint8Array | null = null;
   async pick() {
     if (!this.picked) return null;
-    this.files.set('Picked.memento', this.picked.slice());
-    return { fileName: 'Picked.memento', displayName: 'My backup.memento' };
+    this.files.set('Picked.predella', this.picked.slice());
+    return { fileName: 'Picked.predella', displayName: 'My backup.predella' };
   }
   async remove(name: string) {
     this.files.delete(name);

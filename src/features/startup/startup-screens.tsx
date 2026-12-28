@@ -74,7 +74,7 @@ export function StartupLoadingScreen() {
   const { t } = useTranslation();
   return (
     <ScreenFrame centered>
-      <Text style={[typography.display, { color: c.textPrimary }]}>Memento</Text>
+      <Text style={[typography.display, { color: c.textPrimary }]}>Predella</Text>
       <ActivityIndicator accessibilityLabel={t('startup.loading')} color={c.primary} />
     </ScreenFrame>
   );

@@ -26,7 +26,7 @@ describeSettingsRepositoryContract(
 describe('SqliteSettingsRepository', () => {
   let dir: string;
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'memento-settings-test-'));
+    dir = mkdtempSync(join(tmpdir(), 'predella-settings-test-'));
   });
   afterEach(() => {
     // Close databases before removing this test's own temp folder (Windows locks open files).

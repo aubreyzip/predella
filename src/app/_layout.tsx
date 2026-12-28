@@ -201,7 +201,7 @@ function App({
       services.restore.cleanUp(),
     ]).finally(() => {
       if (!current) return;
-      // Someone with a backup to restore has used Memento before.
+      // Someone with a backup to restore has used Predella before.
       if (openRestore) finishIntroduction();
       else setIntroducing(services.introduction.getValue() === 'new');
       setSettingsLoaded(true);

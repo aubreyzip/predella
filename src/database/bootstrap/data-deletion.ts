@@ -1,7 +1,7 @@
 import type { DatabaseStartResult } from './open-encrypted-database';
 
 /**
- * Everything Memento keeps on the phone, for "Delete all data" (O-033). Wired to the device in
+ * Everything Predella keeps on the phone, for "Delete all data" (O-033). Wired to the device in
  * `src/services/data/device-data.ts`.
  */
 export interface DeviceData {

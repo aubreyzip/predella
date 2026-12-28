@@ -25,7 +25,7 @@ import { runNotificationChecks } from './notification-checks';
  * On-device integration checks (O-017 part 3; gates G1–G4 and G8–G10 in PHASE_0_REPORT §7).
  *
  * They drive the real startup state machine, SQLCipher, SecureStore, and file system against a
- * check-only database file and key entry, never the app's own `memento.db` or key. All data is
+ * check-only database file and key entry, never the app's own `predella.db` or key. All data is
  * synthetic. Results never include key values.
  */
 export type DeviceCheckResult = { id: string; gate: string; ok: boolean; detail: string };
@@ -60,7 +60,7 @@ export type DeviceCheckEnv = {
 };
 
 /** Synthetic text whose absence from the raw file shows the contents are encrypted. */
-export const PLAINTEXT_MARKER = 'MEMENTO-DEVICE-CHECK-PLAINTEXT-MARKER';
+export const PLAINTEXT_MARKER = 'PREDELLA-DEVICE-CHECK-PLAINTEXT-MARKER';
 const SQLITE_HEADER = 'SQLite format 3\u0000';
 const PERSON_TYPE_ID = BUILT_IN_COLLECTION_TYPES[0].id;
 

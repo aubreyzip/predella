@@ -1,14 +1,14 @@
-# Memento
+# Predella
 
 > **Remember the little things.**
 
-Memento is a private, offline-first personal information organizer for remembering, organizing, and acting on the details that matter in everyday life. It supports information about people, spaces, projects, events, and other user-defined subjects through flexible collections, categories, and entries.
+Predella is a private, offline-first personal information organizer for remembering, organizing, and acting on the details that matter in everyday life. It supports information about people, spaces, projects, events, and other user-defined subjects through flexible collections, categories, and entries.
 
 ## Project status
 
 - **Documentation baseline:** `0.3` — 8 November 2026 (see `docs/DECISIONS.md`)
 - **Implementation status:** Phase 0 concluded; Phase 1 (project foundation) is next. Product implementation not started. See [`docs/ROADMAP.md`](./docs/ROADMAP.md).
-- **Application identifier:** `com.aubreyzip.memento`
+- **Application identifier:** `com.aubreyzip.predella`
 - **Platforms:** Android only (O-054)
 - **Primary stack:** React Native 0.88, Expo SDK 58, Expo Router, TypeScript (strict), SQLite (planned). Mobile only, no web target.
 - **V1 model:** Single-user, local-first, no application backend, no account system, no cloud sync

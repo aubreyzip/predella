@@ -32,7 +32,7 @@ describe('device check helpers', () => {
 
   it('finds byte sequences', () => {
     expect(containsBytes(bytes(`xx${PLAINTEXT_MARKER}yy`), bytes(PLAINTEXT_MARKER))).toBe(true);
-    expect(containsBytes(bytes('MEMENTO-DEVICE-CHECK'), bytes(PLAINTEXT_MARKER))).toBe(false);
+    expect(containsBytes(bytes('PREDELLA-DEVICE-CHECK'), bytes(PLAINTEXT_MARKER))).toBe(false);
   });
 
   it('compares bytes exactly', () => {
@@ -54,7 +54,7 @@ describe('device check helpers', () => {
  * reports missing encryption instead of passing. Real SQLCipher runs only on device.
  */
 function plainSqliteEnv(dir: string, options: { reportsCipher: boolean }) {
-  const name = 'memento-device-check.db';
+  const name = 'predella-device-check.db';
   const open = new Set<ClosableSqlDatabase>();
   let storedKey: string | null = null;
   const removals = { files: 0, key: 0 };
@@ -139,7 +139,7 @@ function plainSqliteEnv(dir: string, options: { reportsCipher: boolean }) {
 describe('runDeviceChecks', () => {
   let dir: string;
   beforeEach(() => {
-    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'memento-device-check-'));
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'predella-device-check-'));
   });
   afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 
