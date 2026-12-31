@@ -1,9 +1,10 @@
 import { Children, Fragment, isValidElement, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { radius, spacing, typography } from '@/design-system/tokens';
-import { useThemeColors } from '@/design-system/use-theme-colors';
+import { BLEND_ANGLE, blendStyle } from '@/design-system/blend-style';
+import { radius, spacing, typography, type BlendColors } from '@/design-system/tokens';
+import { useThemeBlends, useThemeColors } from '@/design-system/use-theme-colors';
 
 import { useKeyboardHeight } from './use-keyboard-height';
 
@@ -19,20 +20,24 @@ export const FLOATING_BUTTON_CLEARANCE = 96;
  * `footer` stays visible under the content (a form's Save), above the keyboard and system bar.
  * Android draws the keyboard over the app, so the screen ends where the keyboard begins; the
  * scroll view then keeps the focused field in sight by itself.
+ * `blend` replaces the plain background with the two-color one (O-082, Home).
  * `dismissKeyboardOnDrag` closes the keyboard when the content is scrolled (a search screen).
  */
 export function Screen({
   children,
   tab = false,
+  blend = false,
   footer,
   dismissKeyboardOnDrag = false,
 }: {
   children: ReactNode;
   tab?: boolean;
+  blend?: boolean;
   footer?: ReactNode;
   dismissKeyboardOnDrag?: boolean;
 }) {
   const c = useThemeColors();
+  const blends = useThemeBlends();
   const insets = useSafeAreaInsets();
   const keyboard = useKeyboardHeight();
   // The height is measured from the system bar; a tab screen already ends above the tab bar.
@@ -40,7 +45,12 @@ export function Screen({
     keyboard === 0 ? 0 : tab ? Math.max(0, keyboard - TAB_BAR_HEIGHT) : keyboard + insets.bottom;
 
   return (
-    <View style={[styles.fill, { backgroundColor: c.background, paddingBottom: covered }]}>
+    <View
+      style={[
+        styles.fill,
+        { backgroundColor: c.background, paddingBottom: covered },
+        blend && blendStyle(blends.background, BLEND_ANGLE.background),
+      ]}>
       <ScrollView
         style={styles.fill}
         keyboardShouldPersistTaps="handled"
@@ -161,6 +171,47 @@ export function Group({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * A card with the two-color blend (O-082). Rows are separated by hairlines, which start
+ * `dividerInset` from the edge; empty children are skipped, as in `Group`. Text uses `onCard`.
+ */
+export function BlendCard({
+  dividerInset = spacing.md,
+  children,
+}: {
+  dividerInset?: number;
+  children: ReactNode;
+}) {
+  const blends = useThemeBlends();
+  const rows = Children.toArray(children).filter(isValidElement);
+  if (rows.length === 0) return null;
+  return (
+    <View style={[styles.blendCard, blendCardStyle(blends)]}>
+      {rows.map((row, index) => (
+        <Fragment key={row.key ?? index}>
+          {index > 0 ? (
+            <View
+              style={[
+                styles.blendDivider,
+                { backgroundColor: blends.cardDivider, marginLeft: dividerInset },
+              ]}
+            />
+          ) : null}
+          {row}
+        </Fragment>
+      ))}
+    </View>
+  );
+}
+
+/** The surface of a blended card, for cards that are themselves pressable. */
+export const blendCardStyle = (blends: BlendColors): ViewStyle => ({
+  ...blendStyle(blends.card, BLEND_ANGLE.card),
+  borderColor: blends.cardEdge,
+  borderWidth: 1,
+  borderRadius: radius.card,
+});
+
 const styles = StyleSheet.create({
   fill: {
     flex: 1,
@@ -210,6 +261,13 @@ const styles = StyleSheet.create({
   group: {
     borderRadius: radius.lg,
     overflow: 'hidden',
+  },
+  blendCard: {
+    overflow: 'hidden',
+  },
+  blendDivider: {
+    height: StyleSheet.hairlineWidth,
+    marginRight: spacing.md,
   },
   divider: {
     height: StyleSheet.hairlineWidth,

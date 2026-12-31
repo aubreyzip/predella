@@ -1,4 +1,4 @@
-import { mediaPaths } from '@/domain/attachments';
+import { mediaPaths, PHOTO_INTAKE } from '@/domain/attachments';
 import { MIGRATIONS } from '@/database/migrations';
 import { fakeImageBytes } from '@/features/photos/testing/fake-media';
 import { bytesToBase64 } from '@/features/photos/media-cipher';
@@ -116,7 +116,7 @@ describe('full restore (UC-15, FR-104, FR-105, FR-108)', () => {
       uri('SYNTHETIC old-1.jpg', 2048),
     );
     expect(await phone.catalog.photos.load(second, 'thumbnail')).toBe(
-      uri('SYNTHETIC old-2.jpg', 320),
+      uri('SYNTHETIC old-2.jpg', PHOTO_INTAKE.thumbnailLongEdge),
     );
     // Only the restored photos remain, encrypted with this phone's key; no journal is left.
     expect(phone.media.store.files.size).toBe(4);

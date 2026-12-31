@@ -11,6 +11,8 @@
  * indicators in the light theme; coral is decorative only.
  */
 
+import { mix } from './mix';
+
 /** The five confirmed palette colors (D-004). Do not add colors here without a decision. */
 export const palette = {
   burgundy: '#5D2A42',
@@ -77,6 +79,76 @@ const dark: SemanticColors = {
 
 export const colors: Record<ColorSchemeName, SemanticColors> = { light, dark };
 
+/** Two colors that run smoothly into each other. */
+export type Blend = { from: string; to: string };
+
+export type BlendColors = {
+  /** The page, top to bottom. The tab bar continues it with `background.to`. */
+  background: Blend;
+  /** Cards on the blended page, corner to corner. */
+  card: Blend;
+  /** All text on `card`. `textSecondary` is too faint for its darker end. */
+  onCard: string;
+  /**
+   * Decorative hairline that keeps a card apart from the page behind it. Opaque, because Android
+   * repeats the gradient under the border and its far end would show through.
+   */
+  cardEdge: string;
+  /** Decorative line between the rows of a card. */
+  cardDivider: string;
+  /** The band of framed photos. */
+  band: Blend;
+  onBand: string;
+  /** Section title and small captions on `band`. */
+  onBandDetail: string;
+  /** Decorative frame around each photo. */
+  bandFrame: string;
+  /** Behind the selected tab's icon while the tab bar continues the blended page. */
+  tabIndicator: string;
+};
+
+const band: Blend = {
+  from: palette.burgundy,
+  to: mix(palette.burgundy, palette.coral, 0.36),
+};
+
+/**
+ * Two-color blends, used on Home (O-082). Every stop is a palette color, a dark-theme surface,
+ * or a mix of two of them. The token tests check text contrast at both ends of each blend.
+ */
+export const blends: Record<ColorSchemeName, BlendColors> = {
+  light: {
+    background: { from: palette.cream, to: mix(palette.peach, palette.softCoral, 0.45) },
+    card: {
+      from: mix(palette.cream, palette.peach, 0.75),
+      to: mix(palette.softCoral, palette.coral, 0.3),
+    },
+    onCard: light.textPrimary,
+    cardEdge: mix(palette.peach, palette.cream, 0.5),
+    cardDivider: `${palette.burgundy}33`,
+    band,
+    onBand: palette.cream,
+    onBandDetail: palette.peach,
+    bandFrame: palette.softCoral,
+    tabIndicator: palette.cream,
+  },
+  dark: {
+    background: { from: dark.background, to: mix(dark.background, palette.burgundy, 0.8) },
+    card: {
+      from: mix(dark.surface, palette.burgundy, 0.2),
+      to: mix(palette.burgundy, palette.coral, 0.22),
+    },
+    onCard: dark.textPrimary,
+    cardEdge: mix(palette.burgundy, palette.cream, 0.1),
+    cardDivider: `${palette.cream}2E`,
+    band,
+    onBand: palette.cream,
+    onBandDetail: palette.peach,
+    bandFrame: palette.softCoral,
+    tabIndicator: band.to,
+  },
+};
+
 /**
  * Colors offered for collection, type, and category accents (FR-012, FR-013, FR-021). Accents are
  * decorative (O-042): they are drawn as a swatch next to the name, never as the only cue. Cream is
@@ -104,6 +176,8 @@ export const radius = {
   sm: 8,
   md: 12,
   lg: 16,
+  /** Blended cards on Home. */
+  card: 20,
   xl: 24,
   pill: 999,
 } as const;
@@ -125,6 +199,8 @@ export const typography = {
   display: { fontFamily: fonts.display, fontSize: 32, lineHeight: 40, fontWeight: '700' },
   /** Detail screen titles (an entry, a collection). */
   title: { fontFamily: fonts.display, fontSize: 26, lineHeight: 33, fontWeight: '700' },
+  /** Section titles on Home, in the display serif. */
+  sectionTitle: { fontFamily: fonts.display, fontSize: 20, lineHeight: 28, fontWeight: '700' },
   /** Section headings inside a screen. */
   heading: { fontSize: 17, lineHeight: 23, fontWeight: '700' },
   /** Small labels above groups and fields. */

@@ -36,6 +36,11 @@ export class PhotoService {
     return this.deps.attachments.listForEntry(entryId);
   }
 
+  /** The photo that stands for each entry in a list: its first one, by entry ID (O-083). */
+  covers(entryIds: readonly string[]): Promise<Map<string, Attachment>> {
+    return this.deps.attachments.firstForEntries([...new Set(entryIds)]);
+  }
+
   get(id: string): Promise<Attachment | undefined> {
     return this.deps.attachments.get(id);
   }

@@ -6,7 +6,7 @@ import { palette, radius } from './tokens';
 import { useThemeColors } from './use-theme-colors';
 
 /** Burgundy or cream, whichever reads better on `background` (a palette color). */
-function iconColorOn(background: string): string {
+export function iconColorOn(background: string): string {
   try {
     return contrastRatio(palette.burgundy, background) >= contrastRatio(palette.cream, background)
       ? palette.burgundy

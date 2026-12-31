@@ -16,12 +16,15 @@ export function EmptyState({
   body,
   children,
   compact = false,
+  onBlend = false,
 }: {
   icon: IconName;
   title: string;
   body?: string;
   children?: ReactNode;
   compact?: boolean;
+  /** Set on a blended card, where the softer text color would be too faint (O-082). */
+  onBlend?: boolean;
 }) {
   const c = useThemeColors();
   return (
@@ -30,7 +33,11 @@ export function EmptyState({
         <Icon name={icon} size={28} color={c.primary} />
       </View>
       <Text style={[styles.emptyTitle, { color: c.textPrimary }]}>{title}</Text>
-      {body ? <Text style={[styles.emptyBody, { color: c.textSecondary }]}>{body}</Text> : null}
+      {body ? (
+        <Text style={[styles.emptyBody, { color: onBlend ? c.textPrimary : c.textSecondary }]}>
+          {body}
+        </Text>
+      ) : null}
       {children ? <View style={styles.emptyActions}>{children}</View> : null}
     </View>
   );

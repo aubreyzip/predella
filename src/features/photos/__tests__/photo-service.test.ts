@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 
 import { initializeSchema } from '@/database/initialize-schema';
 import { openNodeSqlDatabase, type NodeSqlDatabase } from '@/database/testing/node-sql-database';
-import { mediaPaths } from '@/domain/attachments';
+import { mediaPaths, PHOTO_INTAKE } from '@/domain/attachments';
 import { BUILT_IN_CATEGORIES, BUILT_IN_COLLECTION_TYPES } from '@/domain/catalog';
 import { assignedTo, INBOX } from '@/domain/entry-placement';
 import { LIMITS } from '@/domain/limits';
@@ -85,7 +85,7 @@ describe('photos (FR-049, FR-050, O-008, O-031)', () => {
     const uri = await photos.load(photo, 'thumbnail');
     expect(uri).toMatch(/^data:image\/jpeg;base64,/);
     expect(Buffer.from(uri!.split(',')[1], 'base64')).toEqual(
-      Buffer.from(fakeImageBytes('a.jpg', 320)),
+      Buffer.from(fakeImageBytes('a.jpg', PHOTO_INTAKE.thumbnailLongEdge)),
     );
 
     const file = media.store.files.get(photo.relativePath)!;
@@ -93,6 +93,27 @@ describe('photos (FR-049, FR-050, O-008, O-031)', () => {
     expect(await photos.load(photo, 'original')).toBeNull();
     media.store.files.delete(photo.thumbnailPath);
     expect(await photos.load(photo, 'thumbnail')).toBeNull();
+  });
+
+  it('gives the first photo of each entry in a list, and none for the others (O-083)', async () => {
+    const second = (await entries.create({ placement: INBOX, title: 'Synthetic two' })).id;
+    const without = (await entries.create({ placement: INBOX, title: 'Synthetic three' })).id;
+    pick('a.jpg', 'b.jpg');
+    await photos.addFromLibrary(entryId);
+    pick('c.jpg');
+    await photos.addFromLibrary(second);
+
+    const covers = await photos.covers([entryId, second, without, entryId]);
+
+    expect([...covers.keys()].sort()).toEqual([entryId, second].sort());
+    expect(covers.get(entryId)).toEqual((await photos.list(entryId))[0]);
+    expect(covers.get(second)).toEqual((await photos.list(second))[0]);
+    expect((await photos.covers([])).size).toBe(0);
+
+    // The next photo takes over when the first is deleted.
+    const [first, next] = await photos.list(entryId);
+    await photos.remove(first.id);
+    expect((await photos.covers([entryId])).get(entryId)?.id).toBe(next.id);
   });
 
   it('offers only the room left and stops at the limit (O-027)', async () => {

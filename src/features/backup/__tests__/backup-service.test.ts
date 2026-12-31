@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { initializeSchema } from '@/database/initialize-schema';
 import { MIGRATIONS } from '@/database/migrations';
 import { openNodeSqlDatabase, type NodeSqlDatabase } from '@/database/testing/node-sql-database';
-import { mediaPaths } from '@/domain/attachments';
+import { mediaPaths, PHOTO_INTAKE } from '@/domain/attachments';
 import type { BackupKdf } from '@/domain/backup';
 import { BUILT_IN_CATEGORIES, BUILT_IN_COLLECTION_TYPES } from '@/domain/catalog';
 import { assignedTo, INBOX } from '@/domain/entry-placement';
@@ -109,7 +109,9 @@ describe('full backup (FR-100, UC-14, T-022)', () => {
     });
     const [first] = await photoRows();
     expect(await backup.read(mediaPaths(first.id).original)).toEqual(fakeImageBytes('a.jpg', 2048));
-    expect(await backup.read(mediaPaths(first.id).thumbnail)).toEqual(fakeImageBytes('a.jpg', 320));
+    expect(await backup.read(mediaPaths(first.id).thumbnail)).toEqual(
+      fakeImageBytes('a.jpg', PHOTO_INTAKE.thumbnailLongEdge),
+    );
   });
 
   it('holds no readable content and nothing that belongs to this phone', async () => {

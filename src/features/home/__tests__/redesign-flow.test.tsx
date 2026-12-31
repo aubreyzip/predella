@@ -66,13 +66,23 @@ describe('redesigned Home, Inbox, collection, and Search screens', () => {
     expect(screen).toHavePathname('/collection/new');
   });
 
-  it('Home previews the newest Inbox entries and opens one', async () => {
+  it('Home shows the newest Quick note and opens Quick notes (O-083)', async () => {
     await renderApp();
     await capture('Synthetic first');
+    // The test clock stands still; move it so the second note is the newer one.
+    jest.setSystemTime(Date.now() + 1000);
     await capture('Synthetic second');
 
-    expect(await screen.findByRole('button', { name: 'Quick notes (2)' })).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: /^Synthetic second, Captured / }));
+    const card = await screen.findByRole('button', { name: 'Quick notes (2)' });
+    // Only the newest note is shown, and a screen reader hears it with the count.
+    expect(card).toHaveAccessibilityValue({ text: 'Synthetic second' });
+    expect(screen.getByText('Synthetic second')).toBeOnTheScreen();
+    expect(screen.queryByText('Synthetic first')).toBeNull();
+
+    await fireEvent.press(card);
+    await fireEvent.press(
+      await screen.findByRole('button', { name: /^Synthetic second, Captured / }),
+    );
     expect(await screen.findByRole('header', { name: 'Synthetic second' })).toBeOnTheScreen();
   });
 

@@ -21,6 +21,7 @@ export function Button({
   accessibilityLabel,
   stretch = false,
   size = 'regular',
+  color,
 }: {
   label: string;
   onPress: () => void;
@@ -32,11 +33,13 @@ export function Button({
   stretch?: boolean;
   /** `small` is for links beside a section label; hit slop keeps the target at 48 dp. */
   size?: 'regular' | 'small';
+  /** Text color of a `quiet` button that sits on a colored band instead of the page. */
+  color?: string;
 }) {
   const c = useThemeColors();
   const filled = variant === 'filled';
   const small = size === 'small';
-  const foreground = filled ? c.onPrimary : c.primary;
+  const foreground = color ?? (filled ? c.onPrimary : c.primary);
 
   return (
     <Pressable
