@@ -1,5 +1,7 @@
+import { blendStyle } from '../blend-style';
 import { contrastRatio } from '../contrast';
-import { colors, palette } from '../tokens';
+import { mix } from '../mix';
+import { blends, colors, palette, type Blend } from '../tokens';
 
 describe('palette', () => {
   it('matches the confirmed five-color palette (D-004)', () => {
@@ -61,5 +63,51 @@ describe('contrastRatio', () => {
 
   it('rejects non-hex input', () => {
     expect(() => contrastRatio('red', '#FFFFFF')).toThrow();
+  });
+});
+
+describe.each(['light', 'dark'] as const)('%s theme blends (O-082)', (scheme) => {
+  const c = colors[scheme];
+  const b = blends[scheme];
+  const ends = (blend: Blend) => [blend.from, blend.to];
+
+  it('keep text readable at both ends (WCAG 4.5:1)', () => {
+    const pairs = [
+      ...ends(b.background).flatMap((bg) => [[c.textPrimary, bg]]),
+      // The softer text color is only used in the masthead, at the top of the page.
+      [c.textSecondary, b.background.from],
+      ...ends(b.card).map((bg) => [b.onCard, bg]),
+      ...ends(b.band).flatMap((bg) => [
+        [b.onBand, bg],
+        [b.onBandDetail, bg],
+      ]),
+    ];
+    for (const [fg, bg] of pairs) expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('keep interactive elements visible at both ends (WCAG 3:1)', () => {
+    for (const bg of [...ends(b.background), ...ends(b.card), b.tabIndicator]) {
+      expect(contrastRatio(c.primary, bg)).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('never use coral itself as a stop or a text color (O-042)', () => {
+    const values = [b.background, b.card, b.band].flatMap(ends);
+    expect([...values, b.onCard, b.onBand, b.onBandDetail]).not.toContain(palette.coral);
+  });
+
+  it('are drawn as a gradient over a plain color', () => {
+    expect(blendStyle(b.card, 150)).toEqual({
+      backgroundColor: b.card.from,
+      backgroundImage: `linear-gradient(150deg, ${b.card.from}, ${b.card.to})`,
+    });
+  });
+});
+
+describe('mix', () => {
+  it('moves from the first color to the second', () => {
+    expect(mix('#000000', '#FFFFFF', 0)).toBe('#000000');
+    expect(mix('#000000', '#FFFFFF', 1)).toBe('#FFFFFF');
+    expect(mix('#000A64', '#64000A', 0.5)).toBe('#320537');
   });
 });

@@ -55,7 +55,7 @@ Whenever a product or architecture decision is made or changes:
 - Entries normally belong to one collection and one category. Unsorted Quick Capture Inbox entries are the deliberate exception.
 - V1 is single-user and local-first: no account, backend, cloud sync, collaboration, ads, subscriptions, or third-party analytics.
 - V1 is Android only (O-054), with English and Turkish and System/Light/Dark appearance. Do not add iOS code, config, native modules, or dependencies.
-- Use the approved five-color palette and semantic design tokens; do not scatter raw color literals through components.
+- Use the approved five-color palette and semantic design tokens; do not scatter raw color literals through components. Two-color blends are used on Home only, from the `blends` tokens (O-082).
 - Photos and other attachments are local data and must be included in backup/restore behavior.
 - Do not send user-created content to remote services. Do not log entry titles, descriptions, links, location details, or image paths.
 

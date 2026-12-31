@@ -8,6 +8,7 @@ jest.mock('react-native-safe-area-context', () => ({
 }));
 jest.mock('@/design-system/use-theme-colors', () => ({
   useThemeColors: () => jest.requireActual('@/design-system/tokens').colors.light,
+  useThemeBlends: () => jest.requireActual('@/design-system/tokens').blends.light,
 }));
 
 const listeners = new Map<string, (event: never) => void>();

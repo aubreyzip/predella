@@ -28,7 +28,8 @@ export type MediaVariant = 'original' | 'thumbnail';
 export const PHOTO_INTAKE = {
   /** Long edge of the stored photo in pixels. */
   longEdge: 2048,
-  thumbnailLongEdge: 320,
+  /** Large enough to stay sharp in the photo band on Home (O-084). */
+  thumbnailLongEdge: 640,
   /** JPEG quality, 0–1. */
   quality: 0.85,
   mimeType: 'image/jpeg',

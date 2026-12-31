@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { EmptyState, FadeIn, LoadingView } from '@/components/feedback';
-import { Group, Screen, Section } from '@/components/layout';
+import { BlendCard, blendCardStyle, Screen } from '@/components/layout';
 import type { Collection, CollectionType } from '@/domain/catalog';
 import { DASHBOARD } from '@/domain/dashboard';
 import { toIsoDate } from '@/domain/dates';
@@ -11,26 +11,25 @@ import type { Entry } from '@/domain/entries';
 import { IconTile } from '@/design-system/icon-tile';
 import { Icon } from '@/design-system/icons';
 import { radius, spacing, typography } from '@/design-system/tokens';
-import { useThemeColors } from '@/design-system/use-theme-colors';
+import { useThemeBlends, useThemeColors } from '@/design-system/use-theme-colors';
 import { collectionAccent, collectionIcon } from '@/features/catalog/catalog-display';
 import { useCatalogData } from '@/features/catalog/catalog-services';
-import { formatDay } from '@/features/entries/entry-format';
 import { loadLookup } from '@/features/search/search-lookup';
 import { collectionTypeName } from '@/localization/catalog-names';
 import { useTranslation } from '@/localization/localization-provider';
 
-import { loadDashboardSection } from './dashboard-data';
-import { DashboardSectionView } from './dashboard-section';
-
-/** How many of the newest Inbox entries Home shows before "open the Inbox". */
-const INBOX_PREVIEW = 3;
+import { arrangeSections, loadDashboardSection, newestCaptured } from './dashboard-data';
+import { DashboardSectionView, HomeSection } from './dashboard-section';
+import { PhotoBand } from './photo-band';
 
 type ShelfItem = { collection: Collection; type: CollectionType | undefined; count: number };
 
 /**
- * Home (FR-070, O-067): the wordmark, what is waiting in Quick notes, the dashboard sections
- * (Coming up, Needs attention, Pinned, Recently added), and a shelf of collections. A section
- * with nothing in it is hidden; when all are empty, one note says what fills them and points to Quick Add (FR-071, FR-076).
+ * Home (FR-070, O-067, O-083): the wordmark, the newest entries as a band of framed photos, what
+ * is waiting in Quick notes, the dashboard sections (Coming up, Needs attention, Pinned), and a
+ * shelf of collections, on a two-color page (O-082). Without photos, Recently added is a plain
+ * section after the others (O-084). A section with nothing in it is hidden; when all are empty,
+ * one note says what fills them and points to Quick Add (FR-071, FR-076).
  */
 export function HomeScreen() {
   const { t } = useTranslation();
@@ -50,20 +49,23 @@ export function HomeScreen() {
         ),
       ),
     ]);
+    const covers = await services.photos.covers(
+      sections.flatMap((section) => section.items.map(({ entry }) => entry.id)),
+    );
     const typeById = new Map(types.map((type) => [type.id, type]));
     const shelf: ShelfItem[] = active.map((collection) => ({
       collection,
       type: typeById.get(collection.typeId),
       count: counts.get(collection.id) ?? 0,
     }));
-    return { inbox, shelf, lookup, sections, today };
+    return { inbox, shelf, lookup, sections, covers, today };
   });
 
   if (!data) return <LoadingView />;
-  const filled = data.sections.filter((section) => section.items.length > 0);
+  const { band, listed } = arrangeSections(data.sections, (id) => data.covers.has(id));
 
   return (
-    <Screen tab>
+    <Screen tab blend>
       <FadeIn>
         <View style={styles.masthead}>
           <Text accessibilityRole="header" style={[typography.display, { color: c.textPrimary }]}>
@@ -73,36 +75,46 @@ export function HomeScreen() {
         </View>
       </FadeIn>
 
+      {band ? (
+        <FadeIn delay={30}>
+          <PhotoBand data={band} lookup={data.lookup} today={data.today} covers={data.covers} />
+        </FadeIn>
+      ) : null}
+
       <FadeIn delay={60}>
-        <InboxSection entries={data.inbox} />
+        <InboxCard entries={data.inbox} />
       </FadeIn>
 
-      <FadeIn delay={90}>
-        {filled.length === 0 ? (
-          <Group>
-            <EmptyState
-              compact
-              icon="sparkles-outline"
-              title={t('home.emptyTitle')}
-              body={t('home.emptyBody')}
-            />
-          </Group>
-        ) : (
+      {listed.length > 0 ? (
+        <FadeIn delay={90}>
           <View style={styles.sections}>
-            {filled.map((section) => (
+            {listed.map((section) => (
               <DashboardSectionView
                 key={section.section}
                 data={section}
                 lookup={data.lookup}
                 today={data.today}
+                covers={data.covers}
               />
             ))}
           </View>
-        )}
-      </FadeIn>
+        </FadeIn>
+      ) : band ? null : (
+        <FadeIn delay={90}>
+          <BlendCard>
+            <EmptyState
+              compact
+              onBlend
+              icon="sparkles-outline"
+              title={t('home.emptyTitle')}
+              body={t('home.emptyBody')}
+            />
+          </BlendCard>
+        </FadeIn>
+      )}
 
       <FadeIn delay={120}>
-        <Section
+        <HomeSection
           label={t('home.yourCollections')}
           trailing={
             data.shelf.length > 0 ? (
@@ -115,15 +127,15 @@ export function HomeScreen() {
             ) : null
           }>
           {data.shelf.length === 0 ? (
-            <Group>
-              <EmptyState compact icon="albums-outline" title={t('home.noCollections')}>
+            <BlendCard>
+              <EmptyState compact onBlend icon="albums-outline" title={t('home.noCollections')}>
                 <Button
                   icon="add"
                   label={t('home.createCollection')}
                   onPress={() => router.push('/collection/new')}
                 />
               </EmptyState>
-            </Group>
+            </BlendCard>
           ) : (
             <ScrollView
               horizontal
@@ -135,67 +147,48 @@ export function HomeScreen() {
               ))}
             </ScrollView>
           )}
-        </Section>
+        </HomeSection>
       </FadeIn>
     </Screen>
   );
 }
 
-/** The Inbox header (opens the Inbox) and its newest entries, or a calm "all sorted" line. */
-function InboxSection({ entries }: { entries: Entry[] }) {
+/** Quick notes: how many are waiting and the newest one, or a calm "all sorted" line. */
+function InboxCard({ entries }: { entries: Entry[] }) {
   const c = useThemeColors();
-  const { t, language } = useTranslation();
+  const blends = useThemeBlends();
+  const { t } = useTranslation();
+  const newest = newestCaptured(entries)?.title ?? t('home.inboxClear');
 
   return (
-    <Group>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t('inbox.open', { count: entries.length })}
-        onPress={() => router.push('/inbox')}
-        style={({ pressed }) => [styles.inboxHeader, pressed && styles.pressed]}>
-        <IconTile icon="file-tray-outline" size={40} />
-        <Text style={[typography.heading, styles.grow, { color: c.textPrimary }]}>
-          {t('inbox.title')}
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t('inbox.open', { count: entries.length })}
+      accessibilityValue={{ text: newest }}
+      onPress={() => router.push('/inbox')}
+      style={({ pressed }) => [styles.inbox, blendCardStyle(blends), pressed && styles.pressed]}>
+      <View style={styles.inboxText}>
+        <Text style={[typography.rowTitle, { color: blends.onCard }]}>{t('inbox.title')}</Text>
+        <Text
+          numberOfLines={entries.length > 0 ? 1 : undefined}
+          style={[typography.bodySmall, { color: blends.onCard }]}>
+          {newest}
         </Text>
-        {/* The count only appears when something is waiting; "0" in a filled badge is noise. */}
-        {entries.length > 0 ? (
-          <View style={[styles.count, { backgroundColor: c.primary }]}>
-            <Text style={[styles.countText, { color: c.onPrimary }]}>{entries.length}</Text>
-          </View>
-        ) : null}
-        <Icon name="chevron-forward" size={18} color={c.textSecondary} />
-      </Pressable>
-      {entries.length === 0 ? (
-        <Text style={[styles.inboxClear, { color: c.textSecondary }]}>{t('home.inboxClear')}</Text>
+      </View>
+      {/* The count only appears when something is waiting; "0" in a filled badge is noise. */}
+      {entries.length > 0 ? (
+        <View style={[styles.count, { backgroundColor: c.primary }]}>
+          <Text style={[styles.countText, { color: c.onPrimary }]}>{entries.length}</Text>
+        </View>
       ) : null}
-      {entries.slice(0, INBOX_PREVIEW).map((entry) => {
-        const captured = t('inbox.capturedOn', { date: formatDay(entry.createdAt, language) });
-        return (
-          <Pressable
-            key={entry.id}
-            accessibilityRole="button"
-            accessibilityLabel={`${entry.title}, ${captured}`}
-            onPress={() => router.push(`/entry/${entry.id}`)}
-            style={({ pressed }) => [styles.preview, pressed && styles.pressed]}>
-            <View style={[styles.bullet, { backgroundColor: c.primary }]} />
-            <Text
-              numberOfLines={1}
-              style={[typography.body, styles.grow, { color: c.textPrimary }]}>
-              {entry.title}
-            </Text>
-            <Text style={[typography.caption, { color: c.textSecondary }]}>
-              {formatDay(entry.createdAt, language)}
-            </Text>
-          </Pressable>
-        );
-      })}
-    </Group>
+      <Icon name="chevron-forward" size={18} color={blends.onCard} />
+    </Pressable>
   );
 }
 
 /** A collection on the Home shelf: its face, name, type, and how many active entries it holds. */
 function CollectionCard({ item }: { item: ShelfItem }) {
-  const c = useThemeColors();
+  const blends = useThemeBlends();
   const { t } = useTranslation();
   const { collection, type, count } = item;
   const typeName = type ? collectionTypeName(type, t) : undefined;
@@ -206,20 +199,16 @@ function CollectionCard({ item }: { item: ShelfItem }) {
       accessibilityRole="button"
       accessibilityLabel={[collection.name, typeName, countText].filter(Boolean).join(', ')}
       onPress={() => router.push(`/collection/${collection.id}`)}
-      style={({ pressed }) => [
-        styles.card,
-        { backgroundColor: c.surface },
-        pressed && styles.pressed,
-      ]}>
+      style={({ pressed }) => [styles.card, blendCardStyle(blends), pressed && styles.pressed]}>
       <IconTile
         icon={collectionIcon(collection, type)}
         accent={collectionAccent(collection, type)}
         size={48}
       />
-      <Text numberOfLines={2} style={[typography.rowTitle, { color: c.textPrimary }]}>
+      <Text numberOfLines={2} style={[typography.rowTitle, { color: blends.onCard }]}>
         {collection.name}
       </Text>
-      <Text numberOfLines={1} style={[typography.caption, { color: c.textSecondary }]}>
+      <Text numberOfLines={1} style={[typography.caption, { color: blends.onCard }]}>
         {[typeName, countText].filter(Boolean).join(' · ')}
       </Text>
     </Pressable>
@@ -234,19 +223,20 @@ const styles = StyleSheet.create({
   tagline: {
     ...typography.body,
   },
-  grow: {
-    flex: 1,
-  },
   pressed: {
     opacity: 0.6,
   },
-  inboxHeader: {
-    minHeight: 64,
+  inbox: {
+    minHeight: 72,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm + 4,
+  },
+  inboxText: {
+    flex: 1,
+    gap: 2,
   },
   count: {
     minWidth: 28,
@@ -259,25 +249,6 @@ const styles = StyleSheet.create({
   countText: {
     ...typography.caption,
     fontWeight: '700',
-  },
-  inboxClear: {
-    ...typography.bodySmall,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.md,
-  },
-  preview: {
-    minHeight: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-  },
-  bullet: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    marginHorizontal: 17,
   },
   sections: {
     gap: spacing.lg,
@@ -292,7 +263,6 @@ const styles = StyleSheet.create({
   card: {
     width: 152,
     minHeight: 148,
-    borderRadius: radius.lg,
     padding: spacing.md,
     gap: spacing.sm,
   },

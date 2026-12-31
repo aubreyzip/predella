@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TAB_BAR_HEIGHT } from '@/components/layout';
 import { Icon, type IconName } from '@/design-system/icons';
 import { radius, spacing } from '@/design-system/tokens';
-import { useThemeColors } from '@/design-system/use-theme-colors';
+import { useThemeBlends, useThemeColors } from '@/design-system/use-theme-colors';
 import { QuickAddButton } from '@/features/capture/quick-add-button';
 import type { TranslationKey } from '@/localization/i18n';
 import { useTranslation } from '@/localization/localization-provider';
@@ -36,13 +36,27 @@ const TABS: {
 /**
  * The four primary areas (B-008). Tab screens draw their own large titles, so the native header
  * is hidden. The selected tab has a filled icon (O-046) on an indicator pill and a bold label:
- * two cues besides color (O-042). Quick Add floats above the bar on every area.
+ * two cues besides color (O-042). On Home the bar continues the two-color page (O-082). Quick
+ * Add floats above the bar on every area.
  */
 export default function TabsLayout() {
   const c = useThemeColors();
+  const blends = useThemeBlends();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const barHeight = TAB_BAR_HEIGHT + insets.bottom;
+  const tabBarStyle = {
+    backgroundColor: c.background,
+    borderTopColor: c.border,
+    height: barHeight,
+    paddingTop: spacing.sm,
+    elevation: 0,
+  };
+  // The bar takes these from the tab that is open, so they only apply while Home is.
+  const homeBar = {
+    tabBarStyle: { ...tabBarStyle, backgroundColor: blends.background.to },
+    tabBarInactiveTintColor: c.textPrimary,
+  };
 
   return (
     <View style={styles.fill}>
@@ -51,13 +65,7 @@ export default function TabsLayout() {
           headerShown: false,
           tabBarActiveTintColor: c.textPrimary,
           tabBarInactiveTintColor: c.textSecondary,
-          tabBarStyle: {
-            backgroundColor: c.background,
-            borderTopColor: c.border,
-            height: barHeight,
-            paddingTop: spacing.sm,
-            elevation: 0,
-          },
+          tabBarStyle,
           sceneStyle: { backgroundColor: c.background },
         }}>
         {TABS.map(({ name, label, icon }) => (
@@ -65,13 +73,20 @@ export default function TabsLayout() {
             key={name}
             name={name}
             options={{
+              ...(name === 'index' && homeBar),
               title: t(label),
               tabBarAccessibilityLabel: t(label),
-              tabBarIcon: ({ focused }) => (
-                <View style={[styles.indicator, focused && { backgroundColor: c.highlight }]}>
+              tabBarIcon: ({ focused, color }) => (
+                <View
+                  style={[
+                    styles.indicator,
+                    focused && {
+                      backgroundColor: name === 'index' ? blends.tabIndicator : c.highlight,
+                    },
+                  ]}>
                   <Icon
                     name={focused ? icon.selected : icon.unselected}
-                    color={focused ? c.primary : c.textSecondary}
+                    color={focused ? c.primary : (color as string)}
                     size={22}
                   />
                 </View>

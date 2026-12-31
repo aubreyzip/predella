@@ -8,6 +8,8 @@ export type AttachmentInput = Omit<Attachment, 'sortOrder' | 'createdAt'>;
 /** Attachment metadata (DATABASE_DESIGN §3.7). Files are handled by the photo service. */
 export interface AttachmentRepository {
   listForEntry(entryId: string): Promise<Attachment[]>;
+  /** The first photo of each of these entries that has one, by entry ID. */
+  firstForEntries(entryIds: readonly string[]): Promise<Map<string, Attachment>>;
   get(id: string): Promise<Attachment | undefined>;
   /** Adds a row after the entry's last photo; refuses more than the per-entry limit (O-027). */
   create(input: AttachmentInput): Promise<Attachment>;
@@ -66,6 +68,20 @@ export class SqliteAttachmentRepository implements AttachmentRepository {
       [entryId],
     );
     return rows.map(toAttachment);
+  }
+
+  async firstForEntries(entryIds: readonly string[]): Promise<Map<string, Attachment>> {
+    const first = new Map<string, Attachment>();
+    if (entryIds.length === 0) return first;
+    const rows = await this.db.all<AttachmentRow>(
+      `SELECT ${COLUMNS} FROM entry_attachments
+       WHERE entry_id IN (${entryIds.map(() => '?').join(', ')}) ORDER BY sort_order, id`,
+      [...entryIds],
+    );
+    for (const row of rows) {
+      if (!first.has(row.entry_id)) first.set(row.entry_id, toAttachment(row));
+    }
+    return first;
   }
 
   async get(id: string): Promise<Attachment | undefined> {
